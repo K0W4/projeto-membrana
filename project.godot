@@ -12,3 +12,7 @@ run/main_scene="res://scenes/main/boot.tscn"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/strings.pt_BR.translation", "res://locale/strings.en.translation")
