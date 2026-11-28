@@ -6,6 +6,7 @@ config_version=5
 
 config/name="Projeto Membrana"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="res://scenes/main/boot.tscn"
 
 [rendering]
 
