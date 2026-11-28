@@ -1,0 +1,11 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+build/
+
+# OS
+.DS_Store
+
+# Secrets
+.env
