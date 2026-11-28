@@ -7,3 +7,17 @@ Free fan-made bullet heaven set in the Ordem Paranormal universe, built with God
 > Not affiliated with, approved or endorsed by Rafael "Cellbit" Lange or Jambô Editora.
 
 Design spec: [docs/superpowers/specs/2026-11-28-projeto-membrana-design.md](docs/superpowers/specs/2026-11-28-projeto-membrana-design.md)
+
+## Versions
+
+- Godot **4.7.2-stable** (GL Compatibility renderer)
+- GUT **v9.7.1** (vendored in `addons/gut`)
+
+## Run tests
+
+    godot --headless --import
+    godot --headless -s addons/gut/gut_cmdln.gd -gexit
+
+## License
+
+Code: MIT (see `LICENSE`). Assets are **not** covered by MIT. Each asset follows the terms recorded in `assets/manifest.csv`.
