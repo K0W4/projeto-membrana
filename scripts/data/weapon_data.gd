@@ -22,7 +22,9 @@ const MIN_COOLDOWN := 0.1
 @export var duration: float = 0.0  ## s: projectile lifetime or zone duration
 @export var pierce: int = 1  ## enemies hit before vanishing; -1 = infinite
 @export var color: Color = Color.WHITE
-@export var evolves_from: Array[WeaponData] = []
+## WeaponData only. Typed as the parent class: a script typing an array with
+## itself makes a reference cycle that Godot reports as leaked at exit.
+@export var evolves_from: Array[UpgradeData] = []
 
 
 func damage_at(level: int) -> float:
