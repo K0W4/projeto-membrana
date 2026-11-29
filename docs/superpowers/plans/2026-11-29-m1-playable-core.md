@@ -721,7 +721,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Consumes: `Element.Type` (Task 3), `ElementChart` (Task 3).
 - Produces (all `extends Resource`, fields are `@export`):
   - `UpgradeData`: `id: StringName`, `name_key: String`, `description_key: String`, `max_level: int = 5`.
-  - `WeaponData extends UpgradeData`: `scene: PackedScene`, `element: Element.Type = NONE`, `is_ritual: bool`, `san_cost: float`, `damage = 10.0`, `damage_per_level = 5.0`, `cooldown = 1.0`, `cooldown_per_level = 0.0`, `amount: int = 1`, `amount_per_level: float = 0.0`, `area = 16.0`, `area_per_level = 0.0`, `speed = 0.0`, `duration = 0.0`, `pierce: int = 1` (-1 = infinite), `color: Color = WHITE`, `evolves_from: Array[WeaponData]`. Methods `damage_at(level) -> float`, `cooldown_at(level) -> float` (min 0.1), `amount_at(level) -> int`, `area_at(level) -> float`, `is_evolution() -> bool`.
+  - `WeaponData extends UpgradeData`: `scene: PackedScene`, `element: Element.Type = NONE`, `is_ritual: bool`, `san_cost: float`, `damage = 10.0`, `damage_per_level = 5.0`, `cooldown = 1.0`, `cooldown_per_level = 0.0`, `amount: int = 1`, `amount_per_level: float = 0.0`, `area = 16.0`, `area_per_level = 0.0`, `speed = 0.0`, `duration = 0.0`, `pierce: int = 1` (-1 = infinite), `color: Color = WHITE`, `evolves_from: Array[UpgradeData]` (holds WeaponData; parent type avoids a self-reference leak). Methods `damage_at(level) -> float`, `cooldown_at(level) -> float` (min 0.1), `amount_at(level) -> int`, `area_at(level) -> float`, `is_evolution() -> bool`.
   - `PassiveData extends UpgradeData`: `enum Stat { MAX_HP, SAN_REGEN, PICKUP_RADIUS, MOVE_SPEED, WEAPON_DAMAGE, RITUAL_DAMAGE }`, `stat: Stat`, `value_per_level: float`.
   - `EnemyData`: `id`, `name_key`, `element = SANGUE`, `max_hp = 10.0`, `speed = 40.0`, `contact_dps = 10.0`, `xp_value: int = 1`, `radius = 6.0`, `sides: int = 0` (0 = circle), `color = WHITE`, `is_boss = false`, `dash_interval = 0.0` (0 = never), `dash_duration = 0.5`, `dash_speed_multiplier = 3.0`.
   - `SpawnPhase`: `start_time: float`, `enemies: Array[EnemyData]`, `spawn_interval = 1.0`, `batch_size: int = 3`, `hp_multiplier = 1.0`.
@@ -845,7 +845,9 @@ const MIN_COOLDOWN := 0.1
 @export var duration: float = 0.0  ## s: projectile lifetime or zone duration
 @export var pierce: int = 1  ## enemies hit before vanishing; -1 = infinite
 @export var color: Color = Color.WHITE
-@export var evolves_from: Array[WeaponData] = []
+## WeaponData only. Typed as the parent class: a script typing an array with
+## itself makes a reference cycle that Godot reports as leaked at exit.
+@export var evolves_from: Array[UpgradeData] = []
 
 
 func damage_at(level: int) -> float:
@@ -3607,6 +3609,7 @@ color = Color(0.671, 0.580, 0.478, 1)
 [ext_resource type="PackedScene" path="res://scenes/weapons/final_hour.tscn" id="2_scene"]
 [ext_resource type="Resource" path="res://data/weapons/ash.tres" id="3_ash"]
 [ext_resource type="Resource" path="res://data/weapons/hourglass.tres" id="4_hourglass"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="5_upgrade"]
 
 [resource]
 script = ExtResource("1_weapon")
@@ -3624,7 +3627,7 @@ cooldown = 4.0
 area = 80.0
 duration = 3.5
 color = Color(0.659, 0.518, 0.953, 1)
-evolves_from = Array[ExtResource("1_weapon")]([ExtResource("3_ash"), ExtResource("4_hourglass")])
+evolves_from = Array[ExtResource("5_upgrade")]([ExtResource("3_ash"), ExtResource("4_hourglass")])
 ```
 
 - [ ] **Step 6: Add strings to `locale/strings.csv`**
