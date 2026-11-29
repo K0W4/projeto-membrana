@@ -12,7 +12,7 @@ func _ready() -> void:
 	GameInput.ensure_actions()
 	var flags := LaunchFlags.current()
 	if flags.has("speed"):
-		Engine.time_scale = clampf(float(flags["speed"]), 0.1, 10.0)
+		LaunchFlags.apply_speed(float(flags["speed"]))
 	if flags.has("stress"):
 		get_tree().change_scene_to_file.call_deferred(STRESS_SCENE)
 		return

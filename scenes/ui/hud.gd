@@ -45,7 +45,7 @@ func _process(_delta: float) -> void:
 		_boss_bar.value = run.boss.hp
 		_boss_name.text = tr(run.boss.data.name_key)
 	if _fps.visible:
-		_fps.text = "FPS %d | enemies %d" % [Engine.get_frames_per_second(), run.enemy_pool.active.size()]
+		_fps.text = "FPS %d | enemies %d | xp %d" % [Engine.get_frames_per_second(), run.enemy_pool.active.size(), run.residue_pool.active.size()]
 
 
 static func format_time(seconds: float) -> String:

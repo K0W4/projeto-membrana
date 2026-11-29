@@ -7,6 +7,11 @@ var current: float
 var regen_per_second: float
 
 
+## The ritual waiting for SAN. While set, other rituals wait, so a cheap ritual
+## can't starve an expensive one. Weapon manages it.
+var claimant: Object = null
+
+
 func _init(max_value: float, regen: float) -> void:
 	maximum = max_value
 	current = max_value

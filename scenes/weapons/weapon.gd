@@ -25,6 +25,7 @@ func hit(enemy: Enemy) -> void:
 
 
 ## Fires `count` projectiles at the nearest enemy, fanned out by `spread` radians.
+## Callers must ensure _has_target() is true (needs at least one enemy).
 func shoot_nearest(count: int, spread: float, size: float) -> void:
 	var target := Targeting.nearest(global_position, run.enemy_pool.active)
 	var aim := global_position.direction_to(target.global_position)
@@ -36,14 +37,31 @@ func shoot_nearest(count: int, spread: float, size: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	_cooldown_left = maxf(_cooldown_left - delta, 0.0)
-	if _cooldown_left > 0.0 or not _has_target():
+	if _cooldown_left > 0.0:
 		return
-	if data.is_ritual and not run.player.sanity.try_spend(data.san_cost):
+	var sanity := run.player.sanity
+	if not _has_target():
+		if sanity.claimant == self:
+			sanity.claimant = null
+		return
+	if data.is_ritual and not _take_san(sanity):
 		return
 	var lvl := level()
 	_fire(lvl)
 	shots += 1
 	_cooldown_left = data.cooldown_at(lvl)
+
+
+## Rituals spend SAN in turn: if another live ritual is waiting for SAN, wait too;
+## if SAN is short, claim it so cheaper rituals can't take it first.
+func _take_san(sanity: Sanity) -> bool:
+	if is_instance_valid(sanity.claimant) and sanity.claimant != self:
+		return false
+	if not sanity.try_spend(data.san_cost):
+		sanity.claimant = self
+		return false
+	sanity.claimant = null
+	return true
 
 
 ## Override to hold fire (and SAN) until something is worth hitting.

@@ -7,6 +7,8 @@ const ENEMY_SCENE := preload("res://scenes/enemies/enemy.tscn")
 const PROJECTILE_SCENE := preload("res://scenes/weapons/projectile.tscn")
 const RESIDUE_SCENE := preload("res://scenes/enemies/residue.tscn")
 
+const MAX_RESIDUES := 400
+
 @export var config: RunConfig
 
 var elapsed := 0.0
@@ -92,11 +94,20 @@ func _sync_weapons() -> void:
 func _on_enemy_killed(enemy: Enemy) -> void:
 	kills += 1
 	if enemy.data.xp_value > 0:
-		var residue := residue_pool.acquire() as Residue
-		residue.drop(enemy.global_position, enemy.data.xp_value, player, residue_pool)
+		_drop_residue(enemy.global_position, enemy.data.xp_value)
 	if enemy == boss:
 		boss = null
 		end_run(true)
+
+
+## Past MAX_RESIDUES the value merges into the oldest drop, so a long run never
+## piles up thousands of nodes and no XP is lost.
+func _drop_residue(at: Vector2, value: int) -> void:
+	if residue_pool.active.size() >= MAX_RESIDUES:
+		(residue_pool.active[0] as Residue).value += value
+		return
+	var residue := residue_pool.acquire() as Residue
+	residue.drop(at, value, player, residue_pool)
 
 
 func _on_boss_spawned(new_boss: Enemy) -> void:

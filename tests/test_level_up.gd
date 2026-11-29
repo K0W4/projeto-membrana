@@ -91,3 +91,15 @@ func test_describe_marks_new_items_and_next_level() -> void:
 	assert_eq(_run.level_up_panel.describe(pistol, 0), "Pistol (New)\nShoots the nearest enemy")
 	assert_eq(_run.level_up_panel.describe(pistol, 1), "Pistol (Level 2)\nShoots the nearest enemy")
 	TranslationServer.set_locale(previous)
+
+
+func test_residues_are_capped_and_value_is_kept() -> void:
+	var data := EnemyData.new()
+	data.xp_value = 1
+	for i in Run.MAX_RESIDUES + 5:
+		_run.spawner.spawn(data, 1.0).take_hit(999.0)
+	assert_eq(_run.residue_pool.active.size(), Run.MAX_RESIDUES)
+	var total := 0
+	for node in _run.residue_pool.active:
+		total += (node as Residue).value
+	assert_eq(total, Run.MAX_RESIDUES + 5)

@@ -113,3 +113,13 @@ func test_final_hour_zone_follows_the_player() -> void:
 	_run.player.global_position += Vector2(50, 30)
 	await _physics_frames(2)
 	assert_eq(zones[0].global_position, _run.player.global_position)
+
+
+func test_cheap_ritual_does_not_starve_an_expensive_one() -> void:
+	_tough_enemy(Vector2(-20, 0))  # in reach of both
+	_run.player.loadout.apply(HOURGLASS)
+	_run.player.loadout.apply(ASH)
+	_run.player.sanity.current = 10.0  # enough for Ash (8), not for Ampulheta (18)
+	_run.player.sanity.regen_per_second = 6.0
+	await _physics_frames(120)
+	assert_gt(_run.weapon_nodes[HOURGLASS].shots, 0, "Ampulheta must get SAN eventually")
