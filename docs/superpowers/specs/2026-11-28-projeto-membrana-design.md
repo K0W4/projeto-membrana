@@ -5,7 +5,7 @@
 
 - **Date:** 2026-11-28
 - **Author:** Gabriel "Kowa" Kowaleski
-- **Status:** approved design, pending implementation plan
+- **Status:** approved design; M0 done (2026-11-29)
 
 ## 1. Summary
 
