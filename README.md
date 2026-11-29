@@ -26,3 +26,11 @@ GUT exits 0 when a test file fails to parse, so `tools/test.sh` also fails on sc
 
 Code: MIT (see `LICENSE`). Assets are **not** covered by MIT. Each asset follows the terms recorded in `assets/manifest.csv`.
 
+
+## Dev flags
+
+Web: add to the URL, e.g. `index.html?speed=4&fps`. Desktop: `godot --path . -- --speed=4 --fps`.
+
+- `stress`: 300-enemy fps test (prints `STRESS_RESULT` to the console)
+- `speed=N`: game speed multiplier (0.1–10)
+- `fps`: show fps and enemy count

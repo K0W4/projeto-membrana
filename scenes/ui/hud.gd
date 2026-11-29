@@ -13,6 +13,7 @@ var run: Run
 @onready var _level: Label = $LevelLabel
 @onready var _kills: Label = $KillsLabel
 @onready var _boss_name: Label = $BossName
+@onready var _fps: Label = $FpsLabel  ## dev-only, shown with the fps flag
 
 
 func _ready() -> void:
@@ -20,6 +21,7 @@ func _ready() -> void:
 	_style(_hp, Palette.HP)
 	_style(_san, Palette.SAN)
 	_style(_boss_bar, Palette.BOSS)
+	_fps.visible = LaunchFlags.current().has("fps")
 
 
 func _process(_delta: float) -> void:
@@ -42,6 +44,8 @@ func _process(_delta: float) -> void:
 		_boss_bar.max_value = run.boss.data.max_hp
 		_boss_bar.value = run.boss.hp
 		_boss_name.text = tr(run.boss.data.name_key)
+	if _fps.visible:
+		_fps.text = "FPS %d | enemies %d" % [Engine.get_frames_per_second(), run.enemy_pool.active.size()]
 
 
 static func format_time(seconds: float) -> String:
