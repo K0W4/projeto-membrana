@@ -6,6 +6,8 @@ Free fan-made bullet heaven set in the Ordem Paranormal universe, built with God
 > This is unofficial content, published under the Ordem Paranormal Community License.
 > Not affiliated with, approved or endorsed by Rafael "Cellbit" Lange or Jambô Editora.
 
+Play (draft, not public yet): https://gabriel-kowaleski.itch.io/projeto-membrana
+
 Design spec: [docs/superpowers/specs/2026-11-28-projeto-membrana-design.md](docs/superpowers/specs/2026-11-28-projeto-membrana-design.md)
 
 ## Versions
