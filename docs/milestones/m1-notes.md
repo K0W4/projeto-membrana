@@ -17,3 +17,12 @@ Kowa adds a row from his own Chrome (open `http://localhost:8060/?stress`).
 
 - `?stress` — stress scene. `?speed=4` — 4× game speed (reach the boss in ~5 min). `?fps` — fps and enemy count in the HUD.
 - Desktop: `godot --path . -- --stress --speed=4 --fps`.
+
+## Exit check
+
+- 2026-11-29, Kowa, web build at normal speed: "fun so far", died at 7:00. Tried `?speed=4`: too hard to reach the boss.
+- 2026-11-29, headless bot run (scratch script, not committed): 10× speed, invulnerable player, always picks the first level-up choice, never moves.
+  - Boss spawned at 18:00 (6000 PV); **victory at 23:41**; 12,832 kills; reached level 13 by 06:00 and stayed there (the bot stands still, so drops pile up out of reach; the 400-drop cap held).
+  - Live enemies peaked around 160.
+- Verdict: the run is playable start to boss and the victory/defeat paths work. Difficulty is too high for a human without healing → M1.5 adds healing, clarity and a balance pass.
+- Gamepad: not tested yet (no controller). Element cycle: to confirm in the book.

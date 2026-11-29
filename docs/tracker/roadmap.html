@@ -114,7 +114,7 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
   <header>
     <div class="eyebrow">Projeto Membrana · Roadmap</div>
     <h1>Do setup ao lançamento 1.0</h1>
-    <div class="now"><span class="dot"></span>M1: código pronto e jogado por ti. Falta ver o chefe com ?speed=4 pra fechar; depois vem o M1.5</div>
+    <div class="now"><span class="dot"></span>M1: run completa até o chefe comprovada (bot). Falta teu OK pro merge na main; depois vem o M1.5</div>
   </header>
 
   <nav aria-label="Milestones">
@@ -134,8 +134,7 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
   <section class="turn" aria-labelledby="turn-h">
     <h2 id="turn-h">Tua vez</h2>
     <ol>
-      <li><strong>Fechar o M1: jogar com velocidade 4× até o chefe</strong> e ver vitória ou derrota funcionando. Na pasta do projeto:
-        <ul><li><code>godot --headless --export-release "Web" build/web/index.html</code></li><li><code>python3 -m http.server 8060 --directory build/web</code></li><li>Abrir <code>http://localhost:8060/?speed=4&amp;fps</code> no Chrome (o chefe chega em ~4,5 min)</li></ul></li>
+      <li><strong>Dar o OK pro merge do M1 na main</strong>: o CI sobe o build novo no itch.io (página rascunho).</li>
       <li><strong>Stress test no teu Chrome</strong>: abrir <code>http://localhost:8060/?stress</code>, esperar ~40 s e me passar a linha <code>STRESS_RESULT</code> do console.</li>
       <li><strong>Conferir no livro o ciclo dos Elementos</strong>: Morte → Sangue → Conhecimento → Energia → Morte.</li>
       <li><strong>Conferir que "Cinza Lenta", "Ampulheta" e "Hora Final" não são nomes de rituais oficiais.</strong></li>
@@ -257,7 +256,7 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
         <div class="sha mono">b8d78cc · d0b4bd9</div></div></li>
       <li class="task wait"><div class="rail"><span class="node">14</span></div><div class="body">
         <div class="head"><h3>Critério de saída</h3><span class="chip c-wait">esperando o Kowa</span></div>
-        <ul class="steps"><li class="ok">Checklist de playtest (<code>docs/playtest-checklist.md</code>)</li><li class="ok">Revisão final do branch: 3 problemas de run longa corrigidos (limite de resíduo, SAN justa entre rituais, <code>?speed</code>) · 119 testes</li><li class="ok">Primeira run do Kowa: divertido, morreu aos 7 min; feedback virou o estudo do VS e o M1.5</li><li class="me">Ver o chefe com <code>?speed=4</code> <span class="who">KOWA</span></li><li class="me">Conferir o ciclo dos Elementos no livro <span class="who">KOWA</span></li><li>Merge dev → main com teu OK</li></ul>
+        <ul class="steps"><li class="ok">Checklist de playtest (<code>docs/playtest-checklist.md</code>)</li><li class="ok">Revisão final do branch: 3 problemas de run longa corrigidos (limite de resíduo, SAN justa entre rituais, <code>?speed</code>) · 119 testes</li><li class="ok">Primeira run do Kowa: divertido, morreu aos 7 min; feedback virou o estudo do VS e o M1.5</li><li class="ok">Run completa por bot (imortal, 10×): chefe aos 18:00, vitória aos 23:41 · <code>docs/milestones/m1-notes.md</code></li><li class="me">Conferir o ciclo dos Elementos no livro <span class="who">KOWA</span></li><li>Merge dev → main com teu OK</li></ul>
         <div class="sha mono">32f7fea · 9da8f96</div></div></li>
     </ol>
   </details>
@@ -276,6 +275,7 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
       <li>Passivos novos <span>— recarga, área, quantidade, duração, custo de SAN, SAN máx, armadura; Faca com 2º golpe e Ampulheta com 2ª zona; limite 6 + 6</span></li>
       <li>Regra dos passivos <span>— cada um afeta 2+ armas (teste); só é oferecido se afeta algo teu</span></li>
       <li>Objetos quebráveis <span>— dropam cura, ímã de XP, explosão, congelar</span></li>
+      <li>Balanceamento <span>— dano dos inimigos, vida do chefe e ritmo das ondas, já com a cura no jogo</span></li>
       <li>Nomes e lore dos itens novos <span>— passivos, itens do mapa, objetos quebráveis</span><span class="k">KOWA</span></li>
       <li>Playtest <span>— run em velocidade normal até o chefe</span><span class="k">KOWA</span></li>
     </ol>

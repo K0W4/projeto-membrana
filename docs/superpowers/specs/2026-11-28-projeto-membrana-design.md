@@ -183,6 +183,7 @@ Reference: `docs/research/2026-11-29-vampire-survivors-study.md` (§1 items 1–
 - [ ] Healing: heal pickup, regeneration passive, small heal on level-up.
 - [ ] New passives (cooldown, area, amount, duration, SAN cost, max SAN, armor); knife and hourglass support amount; passive rule tests; 6 + 6 slots.
 - [ ] Breakable props dropping pickups (heal, magnet, explosion, freeze).
+- [ ] Balance pass with healing in place (enemy contact damage, boss PV, wave pacing). The M1 bot run needed ~6 min to kill the boss with a weak build, and Kowa died at 7:00.
 - **Exit:** in a playtest, Kowa can tell what each level-up does, see his build and stats, and heal; a normal-speed run reaches the boss more often than not.
 
 ### M2 — Public MVP + call for artists
