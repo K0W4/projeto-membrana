@@ -102,13 +102,13 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
   <header>
     <div class="eyebrow">Projeto Membrana · Roadmap</div>
     <h1>Do setup ao lançamento 1.0</h1>
-    <div class="now"><span class="dot"></span>M1: Tasks 1–5 feitas. Rodando em sequência; agora: Task 6, object pooling</div>
+    <div class="now"><span class="dot"></span>M1: Tasks 1–7 feitas, já dá pra andar no build web. Agora: Task 8, criaturas</div>
   </header>
 
   <nav aria-label="Milestones">
     <ol class="strip">
       <li><a href="#m0"><div class="seg"><i style="width:100%;background:var(--done)"></i></div>M0 <span class="lbl">Setup</span></a></li>
-      <li><a class="cur" href="#m1"><div class="seg"><i style="width:36%"></i></div>M1 <span class="lbl">Core</span></a></li>
+      <li><a class="cur" href="#m1"><div class="seg"><i style="width:50%"></i></div>M1 <span class="lbl">Core</span></a></li>
       <li><a href="#m2"><div class="seg"><i style="width:0"></i></div>M2 <span class="lbl">MVP</span></a></li>
       <li><a href="#m3"><div class="seg"><i style="width:0"></i></div>M3 <span class="lbl">Arte</span></a></li>
       <li><a href="#m4"><div class="seg"><i style="width:0"></i></div>M4 <span class="lbl">Elementos</span></a></li>
@@ -176,7 +176,7 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
 
   <!-- M1 -->
   <section class="ms" id="m1" aria-labelledby="m1-h">
-    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 5/14 tasks</span></div>
+    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 7/14 tasks</span></div>
     <div class="exit"><b>Saída</b>Uma run completa de 20 minutos, do início ao chefe, jogável no build web a 60 fps com 300 inimigos.</div>
     <p class="planline">Plano: <code>docs/superpowers/plans/2026-11-29-m1-playable-core.md</code> · Decidido: 640×360, sprites 16px, paleta Resurrect 64, formas no código, mapa infinito, ciclo canônico dos Elementos</p>
     <div class="sub">Tasks do plano</div>
@@ -201,12 +201,14 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
         <div class="head"><h3>Loadout e sorteio do level up</h3><span class="chip c-done">feito</span></div>
         <ul class="steps"><li class="ok">Escolha 1 de 3 sem repetição, respeita nível máximo (testado com 50 seeds)</li><li class="ok">Evolução substitui as bases · 44 testes</li></ul>
         <div class="sha mono">fb6d17a</div></div></li>
-      <li class="task"><div class="rail"><span class="node">6</span></div><div class="body">
-        <div class="head"><h3>Object pooling e alvo mais próximo</h3><span class="chip c-todo">a fazer</span></div>
-        <ul class="steps"><li>Pool seguro em callbacks de física</li></ul></div></li>
-      <li class="task"><div class="rail"><span class="node">7</span></div><div class="body">
-        <div class="head"><h3>Jogador, chão infinito e cena da run</h3><span class="chip c-todo">a fazer</span></div>
-        <ul class="steps"><li>WASD/setas + controle, câmera</li><li>Botão Jogar na tela de título</li></ul></div></li>
+      <li class="task done"><div class="rail"><span class="node">6</span></div><div class="body">
+        <div class="head"><h3>Object pooling e alvo mais próximo</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Pool seguro em callbacks de física · 50 testes</li></ul>
+        <div class="sha mono">c993a3c</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">7</span></div><div class="body">
+        <div class="head"><h3>Jogador, chão infinito e cena da run</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">WASD/setas + controle, câmera</li><li class="ok">Botão Jogar na tela de título</li><li class="ok">Conferido no build web: título, chão xadrez, jogador, zero erros · 60 testes</li></ul>
+        <div class="sha mono">fd8e0a2</div></div></li>
       <li class="task"><div class="rail"><span class="node">8</span></div><div class="body">
         <div class="head"><h3>Criaturas de Sangue e spawner</h3><span class="chip c-todo">a fazer</span></div>
         <ul class="steps"><li>Coágulo, Rastejante Rubro, Veia Errante, Bruto Hemático, Enxame de Gotas</li><li>Chefe Coração Insaciável (investida) aos 18:00</li><li>6 fases de ondas, dano por contato</li></ul></div></li>
