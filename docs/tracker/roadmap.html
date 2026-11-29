@@ -1,0 +1,275 @@
+<title>Membrana Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column. Status header, "your turn" panel, milestone strip M0–M6, then each milestone as a section; the active one shows its detailed plan tasks */
+:root {
+  --bg: #f2f2f6; --surface: #ffffff; --fg: #17161f; --muted: #5f5d70; --line: #dcdbe6;
+  --accent: #5a3fd0; --accent-soft: #ebe6ff;
+  --done: #1f7a4d; --done-soft: #dff3e8; --wait: #9a5b00; --wait-soft: #fff0d6; --todo: #8a889b;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121118; --surface: #1b1a24; --fg: #ecebf3; --muted: #a09eb3; --line: #2e2c3b;
+  --accent: #a593ff; --accent-soft: #2a2442;
+  --done: #5fd19a; --done-soft: #17301f; --wait: #f2b552; --wait-soft: #35270f; --todo: #6f6d82;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121118; --surface: #1b1a24; --fg: #ecebf3; --muted: #a09eb3; --line: #2e2c3b;
+  --accent: #a593ff; --accent-soft: #2a2442;
+  --done: #5fd19a; --done-soft: #17301f; --wait: #f2b552; --wait-soft: #35270f; --todo: #6f6d82;
+  color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; font-weight: 500; }
+.eyebrow { font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+code, .mono { font-family: var(--mono); font-size: .85em; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+p { margin: 0; }
+
+header { display: grid; gap: 10px; }
+.now { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: var(--wait); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+@media (prefers-reduced-motion: no-preference) { .now .dot { animation: pulse 1.6s ease-in-out infinite; } }
+@keyframes pulse { 50% { opacity: .3; } }
+
+/* milestone strip */
+.strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.strip a { display: grid; gap: 6px; text-decoration: none; color: var(--muted); font: 500 .8rem var(--mono); }
+.strip .seg { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.strip .seg > i { display: block; height: 100%; background: var(--accent); }
+.strip .cur { color: var(--fg); }
+.legend { font-size: .85rem; color: var(--muted); }
+
+.turn { background: var(--wait-soft); border: 1px solid var(--wait); border-radius: 12px; padding: 20px; display: grid; gap: 14px; }
+.turn ol { margin: 0; padding-left: 1.3em; display: grid; gap: 12px; }
+.turn li::marker { font-family: var(--mono); color: var(--wait); }
+.turn ul { margin: 6px 0 0; padding-left: 1.1em; color: var(--muted); }
+.turn ul li { margin: 2px 0; }
+
+/* milestone sections */
+.ms { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.ms-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.ms-num { font: 700 1.25rem var(--display); color: var(--accent); }
+.chip { font: 500 .7rem var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.c-done { background: var(--done-soft); color: var(--done); }
+.c-wait { background: var(--wait-soft); color: var(--wait); }
+.c-todo { background: var(--line); color: var(--muted); }
+.c-plan { background: var(--accent-soft); color: var(--accent); }
+.exit { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; font-size: .9rem; }
+.exit b { font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.planline { font-size: .85rem; color: var(--muted); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; color: var(--muted); }
+.steps li { display: flex; gap: 8px; }
+.steps li::before { content: "○"; color: var(--todo); flex: none; }
+.steps li.ok::before { content: "✓"; color: var(--done); }
+.steps li.me::before { content: "●"; color: var(--wait); }
+.steps li.me { color: var(--fg); font-weight: 500; }
+.who { font: 500 .7rem var(--mono); color: var(--wait); margin-left: 4px; }
+
+/* detailed tasks (active milestone) */
+.tasks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+.task { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; }
+.rail { display: flex; flex-direction: column; align-items: center; }
+.node { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 .7rem var(--mono); flex: none; }
+.rail::after { content: ""; flex: 1; width: 2px; background: var(--line); margin: 4px 0; }
+.task:last-child .rail::after { display: none; }
+.done .node { background: var(--done); color: var(--surface); }
+.wait .node { background: var(--wait); color: var(--surface); }
+.body { padding-bottom: 18px; min-width: 0; display: grid; gap: 6px; }
+.head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.sha { color: var(--muted); font-size: .8rem; }
+.sub { font: 600 .8rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.draft { margin: 0; padding-left: 1.9em; display: grid; gap: 6px; font-size: .9rem; }
+.draft li::marker { font: 500 .8rem var(--mono); color: var(--todo); }
+.draft li span { color: var(--muted); }
+.draft .k { font: 500 .7rem var(--mono); color: var(--wait); margin-left: 4px; }
+footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 480px) { .strip a span.lbl { display: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Projeto Membrana · Roadmap</div>
+    <h1>Do setup ao lançamento 1.0</h1>
+    <div class="now"><span class="dot"></span>M0 concluído. Próximo: escrever o plano do M1</div>
+  </header>
+
+  <nav aria-label="Milestones">
+    <ol class="strip">
+      <li><a href="#m0"><div class="seg"><i style="width:100%;background:var(--done)"></i></div>M0 <span class="lbl">Setup</span></a></li>
+      <li><a class="cur" href="#m1"><div class="seg"><i style="width:0"></i></div>M1 <span class="lbl">Core</span></a></li>
+      <li><a href="#m2"><div class="seg"><i style="width:0"></i></div>M2 <span class="lbl">MVP</span></a></li>
+      <li><a href="#m3"><div class="seg"><i style="width:0"></i></div>M3 <span class="lbl">Arte</span></a></li>
+      <li><a href="#m4"><div class="seg"><i style="width:0"></i></div>M4 <span class="lbl">Elementos</span></a></li>
+      <li><a href="#m5"><div class="seg"><i style="width:0"></i></div>M5 <span class="lbl">Meta</span></a></li>
+      <li><a href="#m6"><div class="seg"><i style="width:0"></i></div>M6 <span class="lbl">1.0</span></a></li>
+    </ol>
+  </nav>
+  <p class="legend">O M0 segue o plano de verdade. As tarefas do M1 ao M6 são um rascunho tirado da spec: quando cada milestone começar, o plano detalhado dela substitui o rascunho e pode mudar a lista.</p>
+
+  <section class="turn" aria-labelledby="turn-h">
+    <h2 id="turn-h">Tua vez</h2>
+    <ol>
+      <li><strong>Autorizar o push</strong> do commit que marca o M0 como feito na spec.</li>
+      <li><strong>Decidir quando abrir o M1</strong>. A primeira tarefa dele é tua: resolução do pixel art e paleta.</li>
+    </ol>
+  </section>
+
+  <!-- M0 -->
+  <section class="ms" id="m0" aria-labelledby="m0-h">
+    <div class="ms-head"><span class="ms-num">M0</span><h2 id="m0-h">Setup</h2><span class="chip c-done">concluído · 7/7 tasks</span></div>
+    <div class="exit"><b>Saída</b>Um push na <code>main</code> roda o CI verde e atualiza a página rascunho do itch.io com uma cena jogável vazia.</div>
+    <p class="planline">Plano: <code>docs/superpowers/plans/2026-11-28-m0-setup.md</code></p>
+    <div class="sub">Tasks do plano</div>
+    <ol class="tasks">
+      <li class="task done"><div class="rail"><span class="node">1</span></div><div class="body">
+        <div class="head"><h3>Godot 4.7.2 e esqueleto do projeto</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Godot 4.7.2 + export templates instalados</li><li class="ok">Pastas, project.godot, LICENSE MIT, README</li></ul>
+        <div class="sha mono">0c21118</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">2</span></div><div class="body">
+        <div class="head"><h3>GUT e cena de boot</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">GUT v9.7.1 em addons/gut</li><li class="ok">Teste da cena principal (TDD: falhou → passou)</li></ul>
+        <div class="sha mono">6232bb1</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">3</span></div><div class="body">
+        <div class="head"><h3>Traduções PT-BR + EN</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">locale/strings.csv com GAME_TITLE</li><li class="ok">2 testes de i18n passando</li></ul>
+        <div class="sha mono">d1e8316</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">4</span></div><div class="body">
+        <div class="head"><h3>Checagem do manifest de assets</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">assets/manifest.csv (só o cabeçalho)</li><li class="ok">Teste falha se algum asset não estiver listado</li></ul>
+        <div class="sha mono">473ab80</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">5</span></div><div class="body">
+        <div class="head"><h3>Export web single-threaded</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Preset "Web" no export_presets.cfg</li><li class="ok">Testado no navegador: título aparece, zero erros</li></ul>
+        <div class="sha mono">f40e39f</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">6</span></div><div class="body">
+        <div class="head"><h3>CI no GitHub Actions</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Workflow: import → testes → export web → artefato</li><li class="ok"><a href="https://github.com/K0W4/projeto-membrana/actions/runs/46202114199">Run verde</a> em 43s, 5/5 testes</li></ul>
+        <div class="sha mono">6551f3c · 15cd2ee</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">7</span></div><div class="body">
+        <div class="head"><h3>itch.io e upload automático</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps">
+          <li class="ok">Conta e <a href="https://gabriel-kowaleski.itch.io/projeto-membrana">página rascunho</a> criadas</li>
+          <li class="ok">Chave do butler como secret no GitHub</li>
+          <li class="ok">Variável ITCH_TARGET = gabriel-kowaleski/projeto-membrana</li>
+          <li class="ok">Passo de upload no ci.yml (butler)</li>
+          <li class="ok">Link do itch.io no README</li>
+          <li class="ok">Push e CI verde com upload (após verificar o email do itch.io)</li>
+          <li class="ok">Build marcado como jogável no navegador, 1280×720</li>
+          <li class="ok">Critério de saída: <a href="https://github.com/K0W4/projeto-membrana/actions/runs/46272057603">run verde</a> e build novo no itch.io (11:15 → 11:18)</li>
+        </ul>
+        <div class="sha mono">54f154d · ba9edd1</div></div></li>
+    </ol>
+  </section>
+
+  <!-- M1 -->
+  <section class="ms" id="m1" aria-labelledby="m1-h">
+    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+    <div class="exit"><b>Saída</b>Uma run completa de 20 minutos, do início ao chefe, jogável no build web a 60 fps com 300 inimigos.</div>
+    <div class="sub">Tarefas (rascunho)</div>
+    <ol class="draft">
+      <li>Guia de arte <span>— resolução do pixel art, paleta, filtro nearest → <code>docs/art-guide.md</code></span><span class="k">DECISÃO TUA</span></li>
+      <li>Jogador <span>— movimento por teclado e controle, câmera, PV e dano (teste GUT)</span></li>
+      <li>Mapa de Sangue <span>— tileset provisório, arena grande ou infinita</span></li>
+      <li>Base de dados <span>— Resources de arma, ritual, inimigo e upgrade em <code>data/</code></span></li>
+      <li>SAN <span>— gasto, regeneração e barra na UI (testes GUT)</span></li>
+      <li>Armas e rituais <span>— 4 com disparo automático, pelo menos 2 gastando SAN</span></li>
+      <li>Criaturas <span>— 5 originais de Sangue + spawner de ondas por tempo</span></li>
+      <li>Object pooling <span>— inimigos, projéteis e XP reaproveitados</span></li>
+      <li>XP e level up <span>— drops, curva de XP, escolha 1 de 3 (testes: sem repetição, respeita nível máximo)</span></li>
+      <li>Evolução <span>— dois itens no máximo do mesmo Elemento liberam a forma evoluída (teste)</span></li>
+      <li>Chefe e fim de run <span>— chefe de Sangue, vitória/morte → tela de resultado simples</span></li>
+      <li>Stress test <span>— cena com 300 inimigos, fps anotado nas notas do M1</span></li>
+      <li>Critério de saída <span>— run de 20 min no build web a 60 fps</span></li>
+    </ol>
+  </section>
+
+  <!-- M2 -->
+  <section class="ms" id="m2" aria-labelledby="m2-h">
+    <div class="ms-head"><span class="ms-num">M2</span><h2 id="m2-h">MVP público + chamada de artistas</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+    <div class="exit"><b>Saída</b>Página pública no itch.io com builds web e desktop, chamada de artistas postada e pelo menos uma conversa com contribuidor começada.</div>
+    <div class="sub">Tarefas (rascunho)</div>
+    <ol class="draft">
+      <li>Telas <span>— título, pausa, configurações e resultados</span></li>
+      <li>Save e configurações <span>— <code>user://save.json</code> versionado com volume, idioma, tremor de tela e tela cheia</span></li>
+      <li>Idioma <span>— padrão pelo idioma do sistema + seletor; PT-BR e EN completos</span></li>
+      <li>Avisos legais no jogo <span>— selo, aviso de IA, conteúdo sensível na primeira abertura, disclaimer</span></li>
+      <li>Builds desktop <span>— CI exporta Win/macOS/Linux numa tag <code>v*</code> e sobe com butler</span></li>
+      <li>Página pública no itch.io <span>— capa com selo (≥10% da largura), textos, grátis; reler a licença antes</span><span class="k">KOWA</span></li>
+      <li>Devlog #1 <span>— itch.io + redes</span><span class="k">KOWA</span></li>
+      <li>Chamada de artistas <span>— post na comunidade + modelo de autorização em <code>docs/authorizations/</code></span><span class="k">KOWA</span></li>
+    </ol>
+  </section>
+
+  <!-- M3 -->
+  <section class="ms" id="m3" aria-labelledby="m3-h">
+    <div class="ms-head"><span class="ms-num">M3</span><h2 id="m3-h">Arte da comunidade + contato</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+    <div class="exit"><b>Saída</b>Capa e sprites principais feitos por pessoas, e o pitch enviado.</div>
+    <div class="sub">Tarefas (rascunho)</div>
+    <ol class="draft">
+      <li>Integrar arte de contribuidores <span>— capa, agente e criaturas de Sangue; manifest com <code>ai=no</code> e autorização</span></li>
+      <li>Tela de créditos <span>— gerada a partir de <code>assets/manifest.csv</code></span></li>
+      <li>Devlog #2 <span>— antes/depois da arte</span><span class="k">KOWA</span></li>
+      <li>Pitch para Cellbit/Jambô <span>— pelo contato oficial, sem apresentar como parceria (eu ajudo no texto)</span><span class="k">KOWA</span></li>
+    </ol>
+  </section>
+
+  <!-- M4 -->
+  <section class="ms" id="m4" aria-labelledby="m4-h">
+    <div class="ms-head"><span class="ms-num">M4</span><h2 id="m4-h">Os cinco Elementos</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+    <div class="exit"><b>Saída</b>Os cinco mapas jogáveis e vencíveis.</div>
+    <div class="sub">Tarefas (rascunho)</div>
+    <ol class="draft">
+      <li>Multiplicadores entre Elementos <span>— tabela em dados + teste de dano</span></li>
+      <li>Mapa de Morte <span>— criaturas originais + chefe</span></li>
+      <li>Mapa de Conhecimento <span>— criaturas originais + chefe</span></li>
+      <li>Mapa de Energia <span>— criaturas originais + chefe</span></li>
+      <li>Mapa de Medo <span>— mapa final + chefe final</span></li>
+      <li>Arsenal por Elemento <span>— novas armas, rituais e evoluções</span></li>
+      <li>Playtests <span>— ajustar os valores dos multiplicadores e a dificuldade</span><span class="k">KOWA</span></li>
+    </ol>
+  </section>
+
+  <!-- M5 -->
+  <section class="ms" id="m5" aria-labelledby="m5-h">
+    <div class="ms-head"><span class="ms-num">M5</span><h2 id="m5-h">Meta-progressão</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+    <div class="exit"><b>Saída</b>Um save novo consegue liberar as três classes e todos os mapas jogando.</div>
+    <div class="sub">Tarefas (rascunho)</div>
+    <ol class="draft">
+      <li>NEX por run <span>— cálculo por tempo, abates e chefe (teste)</span></li>
+      <li>Save com migração <span>— NEX e desbloqueios no save, migração de versão (teste)</span></li>
+      <li>Tela de hub <span>— substitui a volta para a tela de título</span></li>
+      <li>Classes <span>— Combatente, Especialista e Ocultista com kits e passivas</span></li>
+      <li>Desbloqueios <span>— classes, armas, mapas e passivas por marco de NEX</span></li>
+      <li>Critério de saída <span>— save novo libera tudo jogando</span></li>
+    </ol>
+  </section>
+
+  <!-- M6 -->
+  <section class="ms" id="m6" aria-labelledby="m6-h">
+    <div class="ms-head"><span class="ms-num">M6</span><h2 id="m6-h">Lançamento 1.0</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+    <div class="exit"><b>Saída</b>Tag v1.0 publicada no itch.io para web e desktop.</div>
+    <div class="sub">Tarefas (rascunho)</div>
+    <ol class="draft">
+      <li>Acessibilidade <span>— teclas remapeáveis, tremor desligável, fontes legíveis, cores seguras para daltonismo</span></li>
+      <li>Balanceamento e caça a bugs</li>
+      <li>Nome final e renomeação <span>— project.godot, strings, README, itch.io, repo</span><span class="k">DECISÃO TUA</span></li>
+      <li>Licença e avisos <span>— reler a licença; tirar o aviso de IA se não sobrar <code>ai=yes</code></span></li>
+      <li>Tag v1.0 <span>— build web + desktop no itch.io</span></li>
+      <li>Devlog de lançamento + posts na comunidade</li>
+    </ol>
+  </section>
+
+  <footer>Atualizado em 29/11/2026, 11h20 (horário de Brasília). Fonte: spec <code>2026-11-28-projeto-membrana-design.md</code> §6 e plano do M0. Repo <a href="https://github.com/K0W4/projeto-membrana">K0W4/projeto-membrana</a></footer>
+</div>
