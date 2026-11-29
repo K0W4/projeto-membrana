@@ -19,17 +19,20 @@ var residue_pool: Pool
 var spawner: Spawner
 var weapon_nodes: Dictionary[WeaponData, Weapon] = {}
 var rng := RandomNumberGenerator.new()
+var ended := false
 var _pending_levels := 0
 
 @onready var player: Player = $Player
 @onready var ground: Ground = $Ground
 @onready var hud: Hud = $UI/Hud
 @onready var level_up_panel: LevelUpPanel = $UI/LevelUpPanel
+@onready var results_panel: ResultsPanel = $UI/ResultsPanel
 
 
 func _ready() -> void:
 	GameInput.ensure_actions()
 	player.setup(config)
+	player.died.connect(end_run.bind(false))
 	ground.setup(config.map, player)
 	# Wire signals before prewarming so prewarmed nodes get connected too.
 	enemy_pool = _make_pool(ENEMY_SCENE)
@@ -53,6 +56,15 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	elapsed += delta
 	spawner.update(elapsed, delta)
+
+
+func end_run(victory: bool) -> void:
+	if ended:
+		return
+	ended = true
+	get_tree().paused = true
+	level_up_panel.hide()
+	results_panel.show_results(victory, elapsed, kills, experience.level)
 
 
 func _make_pool(scene: PackedScene) -> Pool:
@@ -84,6 +96,7 @@ func _on_enemy_killed(enemy: Enemy) -> void:
 		residue.drop(enemy.global_position, enemy.data.xp_value, player, residue_pool)
 	if enemy == boss:
 		boss = null
+		end_run(true)
 
 
 func _on_boss_spawned(new_boss: Enemy) -> void:
@@ -100,7 +113,7 @@ func _on_residue_collected(value: int) -> void:
 
 
 func _open_level_up() -> void:
-	if _pending_levels == 0 or level_up_panel.visible:
+	if ended or _pending_levels == 0 or level_up_panel.visible:
 		return
 	var choices := UpgradeRoller.roll(config.upgrades, player.loadout, rng)
 	if choices.is_empty():  # everything is maxed

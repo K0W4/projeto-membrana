@@ -37,3 +37,9 @@ LEVEL_UP_NEW,Novo,New
 LEVEL_UP_LEVEL,Nível %d,Level %d
 HUD_LEVEL,Nv. %d,Lv. %d
 HUD_KILLS,Abates: %d,Kills: %d
+RESULT_VICTORY,Vitória,Victory
+RESULT_DEFEAT,Você caiu,You fell
+RESULT_TIME,Tempo: %s,Time: %s
+RESULT_KILLS,Abates: %d,Kills: %d
+RESULT_LEVEL,Nível: %d,Level: %d
+PLAY_AGAIN,Jogar de novo,Play again

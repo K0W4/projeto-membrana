@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_up_panel.tscn" id="6_level_up"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results_panel.tscn" id="7_results"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
@@ -22,3 +23,5 @@ script = ExtResource("3_ground")
 [node name="Hud" parent="UI" instance=ExtResource("5_hud")]
 
 [node name="LevelUpPanel" parent="UI" instance=ExtResource("6_level_up")]
+
+[node name="ResultsPanel" parent="UI" instance=ExtResource("7_results")]
