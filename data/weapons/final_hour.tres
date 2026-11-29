@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/final_hour.tscn" id="2_scene"]
+[ext_resource type="Resource" path="res://data/weapons/ash.tres" id="3_ash"]
+[ext_resource type="Resource" path="res://data/weapons/hourglass.tres" id="4_hourglass"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="5_upgrade"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = &"final_hour"
+name_key = "RITUAL_FINAL_HOUR_NAME"
+description_key = "RITUAL_FINAL_HOUR_DESC"
+max_level = 1
+scene = ExtResource("2_scene")
+element = 2
+is_ritual = true
+san_cost = 25.0
+damage = 20.0
+damage_per_level = 0.0
+cooldown = 4.0
+area = 80.0
+duration = 3.5
+color = Color(0.659, 0.518, 0.953, 1)
+evolves_from = Array[ExtResource("5_upgrade")]([ExtResource("3_ash"), ExtResource("4_hourglass")])

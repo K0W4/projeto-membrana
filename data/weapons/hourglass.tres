@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/hourglass.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = &"hourglass"
+name_key = "RITUAL_HOURGLASS_NAME"
+description_key = "RITUAL_HOURGLASS_DESC"
+max_level = 5
+scene = ExtResource("2_scene")
+element = 2
+is_ritual = true
+san_cost = 18.0
+damage = 6.0
+damage_per_level = 3.0
+cooldown = 5.0
+cooldown_per_level = 0.3
+area = 40.0
+area_per_level = 8.0
+duration = 3.0
+color = Color(0.671, 0.580, 0.478, 1)
