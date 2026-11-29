@@ -20,3 +20,20 @@ RITUAL_FINAL_HOUR_NAME,Hora Final,Final Hour
 RITUAL_FINAL_HOUR_DESC,Evolução: a Ampulheta segue você. Gasta SAN,Evolution: the Hourglass follows you. Costs SAN
 WEAPON_BAYONET_NAME,Baioneta,Bayonet
 WEAPON_BAYONET_DESC,"Evolução: corta à frente e atira balas que atravessam",Evolution: slashes ahead and fires piercing shots
+PASSIVE_MAX_HP_NAME,Resiliência,Resilience
+PASSIVE_MAX_HP_DESC,+20 PV máximo,+20 max PV
+PASSIVE_SAN_REGEN_NAME,Foco,Focus
+PASSIVE_SAN_REGEN_DESC,"+0,5 SAN por segundo",+0.5 SAN per second
+PASSIVE_PICKUP_NAME,Atração,Attraction
+PASSIVE_PICKUP_DESC,Coleta resíduo de mais longe,Collects residue from farther away
+PASSIVE_SPEED_NAME,Passos Rápidos,Quick Steps
+PASSIVE_SPEED_DESC,+8% de velocidade,+8% speed
+PASSIVE_WEAPON_DAMAGE_NAME,Treino de Combate,Combat Training
+PASSIVE_WEAPON_DAMAGE_DESC,+10% de dano das armas,+10% weapon damage
+PASSIVE_RITUAL_DAMAGE_NAME,Conexão,Connection
+PASSIVE_RITUAL_DAMAGE_DESC,+10% de dano dos rituais,+10% ritual damage
+LEVEL_UP_TITLE,Subiu de nível!,Level up!
+LEVEL_UP_NEW,Novo,New
+LEVEL_UP_LEVEL,Nível %d,Level %d
+HUD_LEVEL,Nv. %d,Lv. %d
+HUD_KILLS,Abates: %d,Kills: %d

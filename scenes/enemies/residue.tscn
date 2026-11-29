@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/residue.gd" id="1_residue"]
+
+[node name="Residue" type="Node2D"]
+z_index = -1
+script = ExtResource("1_residue")

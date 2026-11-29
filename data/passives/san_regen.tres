@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/passive_data.gd" id="1_passive"]
+
+[resource]
+script = ExtResource("1_passive")
+id = &"san_regen"
+name_key = "PASSIVE_SAN_REGEN_NAME"
+description_key = "PASSIVE_SAN_REGEN_DESC"
+max_level = 5
+stat = 1
+value_per_level = 0.5

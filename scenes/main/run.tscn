@@ -4,6 +4,8 @@
 [ext_resource type="Resource" path="res://data/runs/default_run.tres" id="2_config"]
 [ext_resource type="Script" path="res://scenes/main/ground.gd" id="3_ground"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_up_panel.tscn" id="6_level_up"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
@@ -14,3 +16,9 @@ z_index = -10
 script = ExtResource("3_ground")
 
 [node name="Player" parent="." instance=ExtResource("4_player")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="UI" instance=ExtResource("5_hud")]
+
+[node name="LevelUpPanel" parent="UI" instance=ExtResource("6_level_up")]

@@ -1,23 +1,30 @@
 class_name Run
 extends Node2D
-## One run: owns the player, the world, the pools and the run clock. Other nodes
-## reach shared state (config, player, pools) through this node.
+## One run: owns the player, the world, the pools, XP and the run clock. Weapons,
+## the spawner and the UI reach shared state through this node.
 
 const ENEMY_SCENE := preload("res://scenes/enemies/enemy.tscn")
 const PROJECTILE_SCENE := preload("res://scenes/weapons/projectile.tscn")
+const RESIDUE_SCENE := preload("res://scenes/enemies/residue.tscn")
 
 @export var config: RunConfig
 
 var elapsed := 0.0
 var kills := 0
 var boss: Enemy = null
+var experience := Experience.new()
 var enemy_pool: Pool
 var projectile_pool: Pool
+var residue_pool: Pool
 var spawner: Spawner
 var weapon_nodes: Dictionary[WeaponData, Weapon] = {}
+var rng := RandomNumberGenerator.new()
+var _pending_levels := 0
 
 @onready var player: Player = $Player
 @onready var ground: Ground = $Ground
+@onready var hud: Hud = $UI/Hud
+@onready var level_up_panel: LevelUpPanel = $UI/LevelUpPanel
 
 
 func _ready() -> void:
@@ -27,6 +34,8 @@ func _ready() -> void:
 	# Wire signals before prewarming so prewarmed nodes get connected too.
 	enemy_pool = _make_pool(ENEMY_SCENE)
 	projectile_pool = _make_pool(PROJECTILE_SCENE)
+	residue_pool = _make_pool(RESIDUE_SCENE)
+	residue_pool.created.connect(_on_residue_created)
 	spawner = Spawner.new()
 	add_child(spawner)
 	spawner.setup(config.map, player, enemy_pool)
@@ -34,6 +43,9 @@ func _ready() -> void:
 	spawner.boss_spawned.connect(_on_boss_spawned)
 	enemy_pool.prewarm(300)
 	projectile_pool.prewarm(100)
+	residue_pool.prewarm(200)
+	hud.run = self
+	level_up_panel.chosen.connect(_on_upgrade_chosen)
 	player.loadout.changed.connect(_sync_weapons)
 	player.loadout.apply(config.starting_weapon)
 
@@ -67,9 +79,39 @@ func _sync_weapons() -> void:
 
 func _on_enemy_killed(enemy: Enemy) -> void:
 	kills += 1
+	if enemy.data.xp_value > 0:
+		var residue := residue_pool.acquire() as Residue
+		residue.drop(enemy.global_position, enemy.data.xp_value, player, residue_pool)
 	if enemy == boss:
 		boss = null
 
 
 func _on_boss_spawned(new_boss: Enemy) -> void:
 	boss = new_boss
+
+
+func _on_residue_created(node: Node) -> void:
+	(node as Residue).collected.connect(_on_residue_collected)
+
+
+func _on_residue_collected(value: int) -> void:
+	_pending_levels += experience.add(value)
+	_open_level_up()
+
+
+func _open_level_up() -> void:
+	if _pending_levels == 0 or level_up_panel.visible:
+		return
+	var choices := UpgradeRoller.roll(config.upgrades, player.loadout, rng)
+	if choices.is_empty():  # everything is maxed
+		_pending_levels = 0
+		return
+	get_tree().paused = true
+	level_up_panel.show_choices(choices, player.loadout)
+
+
+func _on_upgrade_chosen(item: UpgradeData) -> void:
+	player.loadout.apply(item)
+	_pending_levels -= 1
+	get_tree().paused = false
+	_open_level_up()

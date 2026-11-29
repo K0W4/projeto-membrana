@@ -4,9 +4,22 @@
 [ext_resource type="Resource" path="res://data/maps/sangue.tres" id="2_map"]
 [ext_resource type="Resource" path="res://data/element_chart.tres" id="3_chart"]
 [ext_resource type="Resource" path="res://data/weapons/pistol.tres" id="4_pistol"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="5_upgrade"]
+[ext_resource type="Resource" path="res://data/weapons/knife.tres" id="6_knife"]
+[ext_resource type="Resource" path="res://data/weapons/ash.tres" id="7_ash"]
+[ext_resource type="Resource" path="res://data/weapons/hourglass.tres" id="8_hourglass"]
+[ext_resource type="Resource" path="res://data/weapons/final_hour.tres" id="9_final_hour"]
+[ext_resource type="Resource" path="res://data/passives/max_hp.tres" id="10_max_hp"]
+[ext_resource type="Resource" path="res://data/passives/san_regen.tres" id="11_san_regen"]
+[ext_resource type="Resource" path="res://data/passives/pickup_radius.tres" id="12_pickup"]
+[ext_resource type="Resource" path="res://data/passives/move_speed.tres" id="13_speed"]
+[ext_resource type="Resource" path="res://data/passives/weapon_damage.tres" id="14_weapon_damage"]
+[ext_resource type="Resource" path="res://data/passives/ritual_damage.tres" id="15_ritual_damage"]
+[ext_resource type="Resource" path="res://data/weapons/bayonet.tres" id="16_bayonet"]
 
 [resource]
 script = ExtResource("1_config")
 map = ExtResource("2_map")
 element_chart = ExtResource("3_chart")
 starting_weapon = ExtResource("4_pistol")
+upgrades = Array[ExtResource("5_upgrade")]([ExtResource("4_pistol"), ExtResource("6_knife"), ExtResource("7_ash"), ExtResource("8_hourglass"), ExtResource("9_final_hour"), ExtResource("16_bayonet"), ExtResource("10_max_hp"), ExtResource("11_san_regen"), ExtResource("12_pickup"), ExtResource("13_speed"), ExtResource("14_weapon_damage"), ExtResource("15_ritual_damage")])
