@@ -13,3 +13,4 @@
 - One Opus chat per milestone. When a milestone ends, close its chat and start the next milestone in a new one.
 - Opus does the thinking: writes the milestone plan, rules on ambiguities, reviews every task. Implementation tasks are dispatched to Sonnet subagents (superpowers:subagent-driven-development).
 - Keep the roadmap tracker current: its source is `docs/tracker/roadmap.html`, published at https://claude.ai/artifact/J4i8mY9c34FtF8naoGDcjm. After every task (and whenever Kowa has a new manual step), edit that file and republish it with the Artifact tool, passing that URL as `url` (read it first in a new chat). When a milestone's plan is written, replace its draft tasks with the real ones.
+- Before marking a milestone done, every item in its tracker section must be done, moved to a named later milestone, or removed with Kowa's OK.
