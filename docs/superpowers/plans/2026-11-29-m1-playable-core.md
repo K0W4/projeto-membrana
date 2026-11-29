@@ -3345,6 +3345,13 @@ func test_rituals_are_morte_and_cost_san() -> void:
 		assert_eq(ritual.element, Element.Type.MORTE)
 
 
+func test_evolution_bases_are_weapons() -> void:
+	# Loadout consumes evolution bases; a passive base would silently lose its bonus.
+	assert_eq(FINAL_HOUR.evolves_from.size(), 2)
+	for base in FINAL_HOUR.evolves_from:
+		assert_true(base is WeaponData, "evolves_from must hold WeaponData only")
+
+
 func test_ash_pierces_through_a_line_of_enemies() -> void:
 	var first := _tough_enemy(Vector2(20, 0))
 	var second := _tough_enemy(Vector2(40, 0))
