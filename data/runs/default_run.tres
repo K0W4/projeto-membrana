@@ -3,8 +3,10 @@
 [ext_resource type="Script" path="res://scripts/data/run_config.gd" id="1_config"]
 [ext_resource type="Resource" path="res://data/maps/sangue.tres" id="2_map"]
 [ext_resource type="Resource" path="res://data/element_chart.tres" id="3_chart"]
+[ext_resource type="Resource" path="res://data/weapons/pistol.tres" id="4_pistol"]
 
 [resource]
 script = ExtResource("1_config")
 map = ExtResource("2_map")
 element_chart = ExtResource("3_chart")
+starting_weapon = ExtResource("4_pistol")

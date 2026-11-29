@@ -8,3 +8,7 @@ ENEMY_VEIN_NAME,Veia Errante,Wandering Vein
 ENEMY_BRUTE_NAME,Bruto Hemático,Hematic Brute
 ENEMY_SWARM_NAME,Enxame de Gotas,Droplet Swarm
 BOSS_HEART_NAME,Coração Insaciável,Insatiable Heart
+WEAPON_PISTOL_NAME,Pistola,Pistol
+WEAPON_PISTOL_DESC,Atira no inimigo mais próximo,Shoots the nearest enemy
+WEAPON_KNIFE_NAME,Faca,Knife
+WEAPON_KNIFE_DESC,Golpeia o que estiver à sua frente,Slashes whatever is in front of you
