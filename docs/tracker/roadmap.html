@@ -96,19 +96,31 @@ header { display: grid; gap: 10px; }
 .draft .k { font: 500 .7rem var(--mono); color: var(--wait); margin-left: 4px; }
 footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
 @media (max-width: 480px) { .strip a span.lbl { display: none; } }
+
+/* collapsible milestones (iOS-style chevron) */
+details.ms > summary { list-style: none; cursor: pointer; border-radius: 6px; }
+details.ms > summary::-webkit-details-marker { display: none; }
+details.ms > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+details.ms > summary::after { content: ""; flex: none; margin-left: auto; align-self: center; width: 8px; height: 8px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: no-preference) { details.ms > summary::after { transition: transform .2s ease; } }
+.toolbar { display: flex; justify-content: flex-end; }
+.toggle-all { font: 500 .8rem var(--mono); color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.toggle-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 
 <div class="wrap">
   <header>
     <div class="eyebrow">Projeto Membrana · Roadmap</div>
     <h1>Do setup ao lançamento 1.0</h1>
-    <div class="now"><span class="dot"></span>M1: Tasks 1–9 feitas. Agora: Task 10, rituais de Morte; depois a 10b com tuas regras de evolução</div>
+    <div class="now"><span class="dot"></span>M1: Tasks 1–10 feitas. Agora: Task 10b, nível 8 e Baioneta</div>
   </header>
 
   <nav aria-label="Milestones">
     <ol class="strip">
       <li><a href="#m0"><div class="seg"><i style="width:100%;background:var(--done)"></i></div>M0 <span class="lbl">Setup</span></a></li>
-      <li><a class="cur" href="#m1"><div class="seg"><i style="width:60%"></i></div>M1 <span class="lbl">Core</span></a></li>
+      <li><a class="cur" href="#m1"><div class="seg"><i style="width:67%"></i></div>M1 <span class="lbl">Core</span></a></li>
       <li><a href="#m2"><div class="seg"><i style="width:0"></i></div>M2 <span class="lbl">MVP</span></a></li>
       <li><a href="#m3"><div class="seg"><i style="width:0"></i></div>M3 <span class="lbl">Arte</span></a></li>
       <li><a href="#m4"><div class="seg"><i style="width:0"></i></div>M4 <span class="lbl">Elementos</span></a></li>
@@ -121,15 +133,16 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
   <section class="turn" aria-labelledby="turn-h">
     <h2 id="turn-h">Tua vez</h2>
     <ol>
-      <li><strong>Revisar o plano do M1</strong> em <code>docs/superpowers/plans/2026-11-29-m1-playable-core.md</code> e dar o OK pra execução.</li>
       <li><strong>Conferir no livro o ciclo dos Elementos</strong>: Morte → Sangue → Conhecimento → Energia → Morte. Achei em material de fã; se for diferente, só muda uma tabela.</li>
       <li><strong>Gamepad</strong>: se conseguir um controle, testar uma run (não trava o M1).</li>
     </ol>
   </section>
 
+  <div class="toolbar"><button class="toggle-all" type="button">Recolher tudo</button></div>
+
   <!-- M0 -->
-  <section class="ms" id="m0" aria-labelledby="m0-h">
-    <div class="ms-head"><span class="ms-num">M0</span><h2 id="m0-h">Setup</h2><span class="chip c-done">concluído · 7/7 tasks</span></div>
+  <details class="ms" id="m0">
+    <summary class="ms-head"><span class="ms-num">M0</span><h2 id="m0-h">Setup</h2><span class="chip c-done">concluído · 7/7 tasks</span></summary>
     <div class="exit"><b>Saída</b>Um push na <code>main</code> roda o CI verde e atualiza a página rascunho do itch.io com uma cena jogável vazia.</div>
     <p class="planline">Plano: <code>docs/superpowers/plans/2026-11-28-m0-setup.md</code></p>
     <div class="sub">Tasks do plano</div>
@@ -172,11 +185,11 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
         </ul>
         <div class="sha mono">54f154d · ba9edd1</div></div></li>
     </ol>
-  </section>
+  </details>
 
   <!-- M1 -->
-  <section class="ms" id="m1" aria-labelledby="m1-h">
-    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 9/15 tasks</span></div>
+  <details class="ms" id="m1" open>
+    <summary class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 10/15 tasks</span></summary>
     <div class="exit"><b>Saída</b>Uma run completa de 20 minutos, do início ao chefe, jogável no build web a 60 fps com 300 inimigos.</div>
     <p class="planline">Plano: <code>docs/superpowers/plans/2026-11-29-m1-playable-core.md</code> · Decidido: 640×360, sprites 16px, paleta Resurrect 64, formas no código, mapa infinito, ciclo canônico dos Elementos</p>
     <div class="sub">Tasks do plano</div>
@@ -217,9 +230,10 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
         <div class="head"><h3>Base de armas, Pistola e Faca</h3><span class="chip c-done">feito</span></div>
         <ul class="steps"><li class="ok">Projéteis em pool; rituais gastam SAN e esperam sem SAN · 84 testes</li></ul>
         <div class="sha mono">c1b84c8</div></div></li>
-      <li class="task"><div class="rail"><span class="node">10</span></div><div class="body">
-        <div class="head"><h3>Rituais de Morte e evolução</h3><span class="chip c-todo">a fazer</span></div>
-        <ul class="steps"><li>Cinza Lenta + Ampulheta → Hora Final</li><li>Morte causa +50% em Sangue</li><li>Rituais só gastam SAN com inimigo ao alcance</li></ul></div></li>
+      <li class="task done"><div class="rail"><span class="node">10</span></div><div class="body">
+        <div class="head"><h3>Rituais de Morte e evolução</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Cinza Lenta + Ampulheta → Hora Final</li><li class="ok">Morte causa +50% em Sangue</li><li class="ok">Rituais só gastam SAN com inimigo ao alcance · 91 testes</li></ul>
+        <div class="sha mono">bb8a01f</div></div></li>
       <li class="task"><div class="rail"><span class="node">10b</span></div><div class="body">
         <div class="head"><h3>Regras de evolução e Baioneta</h3><span class="chip c-todo">a fazer</span></div>
         <ul class="steps"><li>Armas e rituais até nível 8, passivos até 5 (tua decisão)</li><li>Qualquer par vira evolução; cada item em um combo só (teste)</li><li>Pistola + Faca → Baioneta</li></ul></div></li>
@@ -236,11 +250,11 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
         <div class="head"><h3>Critério de saída</h3><span class="chip c-todo">a fazer</span></div>
         <ul class="steps"><li>Checklist de playtest</li><li>Jogar uma run completa de 20 min no build web <span class="who">KOWA</span></li><li>Conferir o ciclo dos Elementos no livro <span class="who">KOWA</span></li><li>Merge dev → main com teu OK</li></ul></div></li>
     </ol>
-  </section>
+  </details>
 
   <!-- M2 -->
-  <section class="ms" id="m2" aria-labelledby="m2-h">
-    <div class="ms-head"><span class="ms-num">M2</span><h2 id="m2-h">MVP público + chamada de artistas</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+  <details class="ms" id="m2" open>
+    <summary class="ms-head"><span class="ms-num">M2</span><h2 id="m2-h">MVP público + chamada de artistas</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></summary>
     <div class="exit"><b>Saída</b>Página pública no itch.io com builds web e desktop, chamada de artistas postada e pelo menos uma conversa com contribuidor começada.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
@@ -253,11 +267,11 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
       <li>Devlog #1 <span>— itch.io + redes</span><span class="k">KOWA</span></li>
       <li>Chamada de artistas <span>— post na comunidade + modelo de autorização em <code>docs/authorizations/</code></span><span class="k">KOWA</span></li>
     </ol>
-  </section>
+  </details>
 
   <!-- M3 -->
-  <section class="ms" id="m3" aria-labelledby="m3-h">
-    <div class="ms-head"><span class="ms-num">M3</span><h2 id="m3-h">Arte da comunidade + contato</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+  <details class="ms" id="m3" open>
+    <summary class="ms-head"><span class="ms-num">M3</span><h2 id="m3-h">Arte da comunidade + contato</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></summary>
     <div class="exit"><b>Saída</b>Capa e sprites principais feitos por pessoas, e o pitch enviado.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
@@ -266,11 +280,11 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
       <li>Devlog #2 <span>— antes/depois da arte</span><span class="k">KOWA</span></li>
       <li>Pitch para Cellbit/Jambô <span>— pelo contato oficial, sem apresentar como parceria (eu ajudo no texto)</span><span class="k">KOWA</span></li>
     </ol>
-  </section>
+  </details>
 
   <!-- M4 -->
-  <section class="ms" id="m4" aria-labelledby="m4-h">
-    <div class="ms-head"><span class="ms-num">M4</span><h2 id="m4-h">Os cinco Elementos</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+  <details class="ms" id="m4" open>
+    <summary class="ms-head"><span class="ms-num">M4</span><h2 id="m4-h">Os cinco Elementos</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></summary>
     <div class="exit"><b>Saída</b>Os cinco mapas jogáveis e vencíveis.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
@@ -282,11 +296,11 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
       <li>Arsenal por Elemento <span>— novas armas, rituais e evoluções</span></li>
       <li>Playtests <span>— ajustar os valores dos multiplicadores e a dificuldade</span><span class="k">KOWA</span></li>
     </ol>
-  </section>
+  </details>
 
   <!-- M5 -->
-  <section class="ms" id="m5" aria-labelledby="m5-h">
-    <div class="ms-head"><span class="ms-num">M5</span><h2 id="m5-h">Meta-progressão</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+  <details class="ms" id="m5" open>
+    <summary class="ms-head"><span class="ms-num">M5</span><h2 id="m5-h">Meta-progressão</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></summary>
     <div class="exit"><b>Saída</b>Um save novo consegue liberar as três classes e todos os mapas jogando.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
@@ -297,11 +311,11 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
       <li>Desbloqueios <span>— classes, armas, mapas e passivas por marco de NEX</span></li>
       <li>Critério de saída <span>— save novo libera tudo jogando</span></li>
     </ol>
-  </section>
+  </details>
 
   <!-- M6 -->
-  <section class="ms" id="m6" aria-labelledby="m6-h">
-    <div class="ms-head"><span class="ms-num">M6</span><h2 id="m6-h">Lançamento 1.0</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+  <details class="ms" id="m6" open>
+    <summary class="ms-head"><span class="ms-num">M6</span><h2 id="m6-h">Lançamento 1.0</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></summary>
     <div class="exit"><b>Saída</b>Tag v1.0 publicada no itch.io para web e desktop.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
@@ -312,7 +326,28 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
       <li>Tag v1.0 <span>— build web + desktop no itch.io</span></li>
       <li>Devlog de lançamento + posts na comunidade</li>
     </ol>
-  </section>
+  </details>
 
   <footer>Atualizado em 29/11/2026 (horário de Brasília). Fonte: spec <code>2026-11-28-projeto-membrana-design.md</code> §6 e planos do M0 e do M1. Repo <a href="https://github.com/K0W4/projeto-membrana">K0W4/projeto-membrana</a></footer>
 </div>
+
+<script>
+(() => {
+  const KEY = "membrana-roadmap-open";
+  const all = [...document.querySelectorAll("details.ms")];
+  const btn = document.querySelector(".toggle-all");
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  all.forEach(d => { if (d.id in saved) d.open = saved[d.id]; });
+  const sync = () => {
+    btn.textContent = all.some(d => d.open) ? "Recolher tudo" : "Expandir tudo";
+    try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(all.map(d => [d.id, d.open])))); } catch (e) {}
+  };
+  all.forEach(d => d.addEventListener("toggle", sync));
+  btn.addEventListener("click", () => { const open = !all.some(d => d.open); all.forEach(d => { d.open = open; }); sync(); });
+  document.querySelectorAll(".strip a").forEach(a => a.addEventListener("click", () => {
+    const d = document.querySelector(a.getAttribute("href")); if (d) d.open = true;
+  }));
+  sync();
+})();
+</script>
