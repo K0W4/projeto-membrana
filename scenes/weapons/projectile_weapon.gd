@@ -11,10 +11,4 @@ func _has_target() -> bool:
 
 
 func _fire(lvl: int) -> void:
-	var target := Targeting.nearest(global_position, run.enemy_pool.active)
-	var aim := global_position.direction_to(target.global_position)
-	var count := data.amount_at(lvl)
-	for i in count:
-		var offset := (i - (count - 1) / 2.0) * spread
-		var projectile := run.projectile_pool.acquire() as Projectile
-		projectile.launch(self, global_position, aim.rotated(offset), data.speed, data.area_at(lvl), data.pierce, data.duration, data.color, run.projectile_pool)
+	shoot_nearest(data.amount_at(lvl), spread, data.area_at(lvl))

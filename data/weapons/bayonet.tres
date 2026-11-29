@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bayonet.tscn" id="2_scene"]
+[ext_resource type="Resource" path="res://data/weapons/pistol.tres" id="3_pistol"]
+[ext_resource type="Resource" path="res://data/weapons/knife.tres" id="4_knife"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="5_upgrade"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = &"bayonet"
+name_key = "WEAPON_BAYONET_NAME"
+description_key = "WEAPON_BAYONET_DESC"
+max_level = 1
+scene = ExtResource("2_scene")
+element = 0
+is_ritual = false
+damage = 30.0
+damage_per_level = 0.0
+cooldown = 0.6
+amount = 3
+area = 60.0
+speed = 300.0
+duration = 1.2
+pierce = 3
+color = Color(0.976, 0.761, 0.169, 1)
+evolves_from = Array[ExtResource("5_upgrade")]([ExtResource("3_pistol"), ExtResource("4_knife")])

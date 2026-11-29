@@ -24,6 +24,16 @@ func hit(enemy: Enemy) -> void:
 	enemy.take_hit(run.config.element_chart.damage(data.damage_at(level()), bonus, data.element, enemy.data.element))
 
 
+## Fires `count` projectiles at the nearest enemy, fanned out by `spread` radians.
+func shoot_nearest(count: int, spread: float, size: float) -> void:
+	var target := Targeting.nearest(global_position, run.enemy_pool.active)
+	var aim := global_position.direction_to(target.global_position)
+	for i in count:
+		var offset := (i - (count - 1) / 2.0) * spread
+		var projectile := run.projectile_pool.acquire() as Projectile
+		projectile.launch(self, global_position, aim.rotated(offset), data.speed, size, data.pierce, data.duration, data.color, run.projectile_pool)
+
+
 func _physics_process(delta: float) -> void:
 	_cooldown_left = maxf(_cooldown_left - delta, 0.0)
 	if _cooldown_left > 0.0 or not _has_target():

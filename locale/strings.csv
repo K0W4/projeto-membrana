@@ -18,3 +18,5 @@ RITUAL_HOURGLASS_NAME,Ampulheta,Hourglass
 RITUAL_HOURGLASS_DESC,Abre uma área onde o tempo fere. Gasta SAN,Opens an area where time wounds. Costs SAN
 RITUAL_FINAL_HOUR_NAME,Hora Final,Final Hour
 RITUAL_FINAL_HOUR_DESC,Evolução: a Ampulheta segue você. Gasta SAN,Evolution: the Hourglass follows you. Costs SAN
+WEAPON_BAYONET_NAME,Baioneta,Bayonet
+WEAPON_BAYONET_DESC,"Evolução: corta à frente e atira balas que atravessam",Evolution: slashes ahead and fires piercing shots
