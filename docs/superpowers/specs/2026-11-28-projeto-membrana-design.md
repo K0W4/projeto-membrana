@@ -62,7 +62,7 @@ You play an original **agent of the Ordo Realitas** holding back waves of parano
 ### 3.4 Elements and world
 - One map per Element: **Sangue, Morte, Conhecimento, Energia**, with **Medo** as the final map.
 - Each map has original creatures (4–6 types) and one original boss of that Element.
-- Element advantages follow the lore cycle, where each Element oppresses the next: **Morte → Sangue → Conhecimento → Energia → Morte**. Medo is outside the cycle. Kowa decided this on 2026-11-29; the cycle was found in fan material and must be confirmed against the official book. We use only the relationship, never official wording or tables. The multiplier values are our own: they live in `data/element_chart.tres` and are tuned in playtests.
+- Element advantages follow the lore cycle, where each Element oppresses the next: **Morte → Sangue → Conhecimento → Energia → Morte**. Medo is outside the cycle. Kowa decided this on 2026-11-29 and confirmed it against the official book the same day. We use only the relationship, never official wording or tables. The multiplier values are our own: they live in `data/element_chart.tres` and are tuned in playtests.
 - Rituals are original (our names and effects). Official rituals are not used (§2: no official text or stat blocks).
 
 ### 3.4b Healing and pickups (decided 2026-11-29)
@@ -227,6 +227,6 @@ Reference: `docs/research/2026-11-29-vampire-survivors-study.md` (§1 items 1–
 ## 7. Open questions (to resolve in their milestone)
 - Final game name (before M6; earlier if possible).
 - ~~Pixel art resolution and palette (M1).~~ Resolved 2026-11-29 (§4).
-- Confirm the Element cycle (§3.4) against the official book (Kowa, during M1).
+- ~~Confirm the Element cycle (§3.4) against the official book.~~ Confirmed by Kowa 2026-11-29.
 - Exact Element advantage values (M4 playtests).
 - Whether official creatures can be used (depends on Cellbit's answer in M3; default is original creatures).

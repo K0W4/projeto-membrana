@@ -8,10 +8,11 @@ Scene: `scenes/main/stress_test.tscn` (300 unkillable enemies, invulnerable play
 |---|---|---|---|---|---|
 | 2026-11-29 | web release, local server | Claude app browser pane, MacBook Air M4 (Mac16,1) | 120.0 | 120 | 300 |
 | 2026-11-29 | desktop headless (smoke only, no rendering) | same Mac | 144.9 | 144 | 300 |
+| 2026-11-29 | web release, local server | Kowa's Chrome, same Mac (tab in front) | 119.9 | 111 | 300 |
 
 120 fps is the display refresh cap (vsync), so the real headroom is higher. Gate (≥ 60 fps) passed.
 
-Kowa adds a row from his own Chrome (open `http://localhost:8060/?stress`).
+A first Chrome run gave avg 91.1 / min 1 because the tab was in the background for part of the window (Chrome throttles hidden tabs); discarded. The result also shows on screen, in the stress label at the top.
 
 ## Dev flags
 
@@ -25,4 +26,6 @@ Kowa adds a row from his own Chrome (open `http://localhost:8060/?stress`).
   - Boss spawned at 18:00 (6000 PV); **victory at 23:41**; 12,832 kills; reached level 13 by 06:00 and stayed there (the bot stands still, so drops pile up out of reach; the 400-drop cap held).
   - Live enemies peaked around 160.
 - Verdict: the run is playable start to boss and the victory/defeat paths work. Difficulty is too high for a human without healing → M1.5 adds healing, clarity and a balance pass.
-- Gamepad: not tested yet (no controller). Element cycle: to confirm in the book.
+- Gamepad: not tested yet; Kowa expects a PS5 controller around 2026-12-01 (test on the Mac).
+- Element cycle confirmed by Kowa against the book: Morte > Sangue > Conhecimento > Energia > Morte.
+- Ritual names "Cinza Lenta", "Ampulheta", "Hora Final" confirmed by Kowa as not official rituals.
