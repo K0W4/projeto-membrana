@@ -32,7 +32,7 @@ jobs:
         run: godot --headless --import
 
       - name: Run tests
-        run: godot --headless -s addons/gut/gut_cmdln.gd -gexit
+        run: tools/test.sh
 
       - name: Export web
         run: |

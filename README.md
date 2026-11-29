@@ -18,7 +18,9 @@ Design spec: [docs/superpowers/specs/2026-11-28-projeto-membrana-design.md](docs
 ## Run tests
 
     godot --headless --import
-    godot --headless -s addons/gut/gut_cmdln.gd -gexit
+    tools/test.sh
+
+GUT exits 0 when a test file fails to parse, so `tools/test.sh` also fails on script load errors.
 
 ## License
 
