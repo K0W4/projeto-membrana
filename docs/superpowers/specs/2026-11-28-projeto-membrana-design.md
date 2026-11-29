@@ -46,7 +46,9 @@ You play an original **agent of the Ordo Realitas** holding back waves of parano
 1. The player only moves (WASD / arrows / left stick). Weapons and rituals fire automatically.
 2. Creatures drop **resíduo paranormal** (XP).
 3. On level up, pick 1 of 3 upgrades: new weapon/ritual, upgrade an owned one, or a passive.
-4. **Evolution:** owning two max-level items of the same Element unlocks an evolved form.
+4. **Evolution** (decided 2026-11-29, Vampire Survivors style): weapons and rituals level up to **8**, passives to **5**. Two specific items at max level unlock an evolved form, which replaces both. Any pair can be a recipe: weapon+weapon (e.g. Pistola+Faca → Baioneta), ritual+ritual (Cinza Lenta+Ampulheta → Hora Final), weapon+ritual. **Each item belongs to at most one recipe.**
+   - Weapon+ritual evolutions: the shots take the ritual's Element and get the ritual damage bonus, but don't spend SAN.
+   - Rituals of different Elements can combine (e.g. Morte+Energia), as in the lore. The evolved ritual carries both Elements and, against each target, uses the better of the two multipliers. (M4: needs a second Element on WeaponData.)
 5. Difficulty ramps over time; a boss appears at the end. Defeating it ends the run as a win.
 6. Death or win → results screen → NEX gained → back to the hub (the title screen until the hub exists in M5).
 

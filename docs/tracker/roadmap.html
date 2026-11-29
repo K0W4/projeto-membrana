@@ -102,13 +102,13 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
   <header>
     <div class="eyebrow">Projeto Membrana · Roadmap</div>
     <h1>Do setup ao lançamento 1.0</h1>
-    <div class="now"><span class="dot"></span>M1: Tasks 1–7 feitas, já dá pra andar no build web. Agora: Task 8, criaturas</div>
+    <div class="now"><span class="dot"></span>M1: Tasks 1–9 feitas. Agora: Task 10, rituais de Morte; depois a 10b com tuas regras de evolução</div>
   </header>
 
   <nav aria-label="Milestones">
     <ol class="strip">
       <li><a href="#m0"><div class="seg"><i style="width:100%;background:var(--done)"></i></div>M0 <span class="lbl">Setup</span></a></li>
-      <li><a class="cur" href="#m1"><div class="seg"><i style="width:50%"></i></div>M1 <span class="lbl">Core</span></a></li>
+      <li><a class="cur" href="#m1"><div class="seg"><i style="width:60%"></i></div>M1 <span class="lbl">Core</span></a></li>
       <li><a href="#m2"><div class="seg"><i style="width:0"></i></div>M2 <span class="lbl">MVP</span></a></li>
       <li><a href="#m3"><div class="seg"><i style="width:0"></i></div>M3 <span class="lbl">Arte</span></a></li>
       <li><a href="#m4"><div class="seg"><i style="width:0"></i></div>M4 <span class="lbl">Elementos</span></a></li>
@@ -176,7 +176,7 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
 
   <!-- M1 -->
   <section class="ms" id="m1" aria-labelledby="m1-h">
-    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 7/14 tasks</span></div>
+    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 9/15 tasks</span></div>
     <div class="exit"><b>Saída</b>Uma run completa de 20 minutos, do início ao chefe, jogável no build web a 60 fps com 300 inimigos.</div>
     <p class="planline">Plano: <code>docs/superpowers/plans/2026-11-29-m1-playable-core.md</code> · Decidido: 640×360, sprites 16px, paleta Resurrect 64, formas no código, mapa infinito, ciclo canônico dos Elementos</p>
     <div class="sub">Tasks do plano</div>
@@ -209,15 +209,20 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
         <div class="head"><h3>Jogador, chão infinito e cena da run</h3><span class="chip c-done">feito</span></div>
         <ul class="steps"><li class="ok">WASD/setas + controle, câmera</li><li class="ok">Botão Jogar na tela de título</li><li class="ok">Conferido no build web: título, chão xadrez, jogador, zero erros · 60 testes</li></ul>
         <div class="sha mono">fd8e0a2</div></div></li>
-      <li class="task"><div class="rail"><span class="node">8</span></div><div class="body">
-        <div class="head"><h3>Criaturas de Sangue e spawner</h3><span class="chip c-todo">a fazer</span></div>
-        <ul class="steps"><li>Coágulo, Rastejante Rubro, Veia Errante, Bruto Hemático, Enxame de Gotas</li><li>Chefe Coração Insaciável (investida) aos 18:00</li><li>6 fases de ondas, dano por contato</li></ul></div></li>
-      <li class="task"><div class="rail"><span class="node">9</span></div><div class="body">
-        <div class="head"><h3>Base de armas, Pistola e Faca</h3><span class="chip c-todo">a fazer</span></div>
-        <ul class="steps"><li>Projéteis em pool; rituais gastam SAN e esperam sem SAN</li></ul></div></li>
+      <li class="task done"><div class="rail"><span class="node">8</span></div><div class="body">
+        <div class="head"><h3>Criaturas de Sangue e spawner</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Coágulo, Rastejante Rubro, Veia Errante, Bruto Hemático, Enxame de Gotas</li><li class="ok">Chefe Coração Insaciável (investida) aos 18:00</li><li class="ok">6 fases de ondas, dano por contato · 77 testes</li></ul>
+        <div class="sha mono">100df1a</div></div></li>
+      <li class="task done"><div class="rail"><span class="node">9</span></div><div class="body">
+        <div class="head"><h3>Base de armas, Pistola e Faca</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Projéteis em pool; rituais gastam SAN e esperam sem SAN · 84 testes</li></ul>
+        <div class="sha mono">c1b84c8</div></div></li>
       <li class="task"><div class="rail"><span class="node">10</span></div><div class="body">
         <div class="head"><h3>Rituais de Morte e evolução</h3><span class="chip c-todo">a fazer</span></div>
-        <ul class="steps"><li>Cinza Lenta + Ampulheta → Hora Final</li><li>Morte causa +50% em Sangue</li></ul></div></li>
+        <ul class="steps"><li>Cinza Lenta + Ampulheta → Hora Final</li><li>Morte causa +50% em Sangue</li><li>Rituais só gastam SAN com inimigo ao alcance</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">10b</span></div><div class="body">
+        <div class="head"><h3>Regras de evolução e Baioneta</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Armas e rituais até nível 8, passivos até 5 (tua decisão)</li><li>Qualquer par vira evolução; cada item em um combo só (teste)</li><li>Pistola + Faca → Baioneta</li></ul></div></li>
       <li class="task"><div class="rail"><span class="node">11</span></div><div class="body">
         <div class="head"><h3>XP, level up, passivos e HUD</h3><span class="chip c-todo">a fazer</span></div>
         <ul class="steps"><li>Resíduo com ímã; painel pausa o jogo</li><li>6 passivos: PV, SAN, coleta, velocidade, dano de arma, dano de ritual</li><li>Barras de PV/SAN/XP, tempo, nível, abates, barra do chefe</li></ul></div></li>

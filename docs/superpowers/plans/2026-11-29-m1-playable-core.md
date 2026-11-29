@@ -3338,18 +3338,21 @@ func _max_out(item: WeaponData) -> void:
 		_run.player.loadout.apply(item)
 
 
+func test_rituals_hold_fire_and_san_when_out_of_reach() -> void:
+	_tough_enemy(Vector2(390, 0))  # beyond Cinza Lenta (70 × 4 = 280 px) and Ampulheta (40 px)
+	_run.player.loadout.apply(ASH)
+	_run.player.loadout.apply(HOURGLASS)
+	await _physics_frames(3)
+	assert_eq(_run.weapon_nodes[ASH].shots, 0)
+	assert_eq(_run.weapon_nodes[HOURGLASS].shots, 0)
+	assert_almost_eq(_run.player.sanity.current, _run.player.sanity.maximum, 0.5)
+
+
 func test_rituals_are_morte_and_cost_san() -> void:
 	for ritual: WeaponData in [ASH, HOURGLASS, FINAL_HOUR]:
 		assert_true(ritual.is_ritual)
 		assert_gt(ritual.san_cost, 0.0)
 		assert_eq(ritual.element, Element.Type.MORTE)
-
-
-func test_evolution_bases_are_weapons() -> void:
-	# Loadout consumes evolution bases; a passive base would silently lose its bonus.
-	assert_eq(FINAL_HOUR.evolves_from.size(), 2)
-	for base in FINAL_HOUR.evolves_from:
-		assert_true(base is WeaponData, "evolves_from must hold WeaponData only")
 
 
 func test_ash_pierces_through_a_line_of_enemies() -> void:
@@ -3496,15 +3499,32 @@ shape = SubResource("CircleShape2D_zone")
 
 - [ ] **Step 4: Write the ritual scenes**
 
+Rituals must not spend SAN on enemies they can't reach (enemies spawn 400 px away; Cinza Lenta reaches 280 px). So projectile weapons fire only when the nearest enemy is within `speed × duration`, and the Ampulheta only when one is inside its radius.
+
+Add to `scenes/weapons/projectile_weapon.gd`, after the `spread` export:
+```gdscript
+
+
+## Hold fire (and SAN) until the nearest enemy is within reach.
+func _has_target() -> bool:
+	var target := Targeting.nearest(global_position, run.enemy_pool.active)
+	return target != null and global_position.distance_to(target.global_position) <= data.speed * data.duration
+```
+
 `scenes/weapons/hourglass.gd`:
 ```gdscript
 extends Weapon
-## Ritual: opens a damage zone at the player's feet. With follows_player the zone
-## moves with the player (the Hora Final evolution).
+## Ritual: opens a damage zone at the player's feet, only when an enemy is inside its
+## radius. With follows_player the zone moves with the player (Hora Final evolution).
 
 const ZONE_SCENE := preload("res://scenes/weapons/zone.tscn")
 
 @export var follows_player := false
+
+
+func _has_target() -> bool:
+	var target := Targeting.nearest(global_position, run.enemy_pool.active)
+	return target != null and global_position.distance_to(target.global_position) <= data.area_at(level())
 
 
 func _fire(lvl: int) -> void:
@@ -3664,6 +3684,254 @@ git commit -m "feat: add Morte rituals and the Final Hour evolution
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
+
+---
+
+### Task 10b: Evolution rules and the Baioneta (owner decision 2026-11-29)
+
+Spec §3.2 now says: weapons and rituals go to level **8**, passives to **5**; any two items can be an evolution recipe; **each item belongs to at most one recipe**. M1 gets a second evolution, weapon+weapon: Pistola + Faca → **Baioneta**.
+
+**Files:**
+- Create: `scenes/weapons/bayonet.gd`, `scenes/weapons/bayonet.tscn`, `data/weapons/bayonet.tres`, `tests/test_evolutions.gd`
+- Modify: `scenes/weapons/weapon.gd` (shared `shoot_nearest`), `scenes/weapons/projectile_weapon.gd` (use it), `data/weapons/pistol.tres`, `data/weapons/knife.tres`, `data/weapons/ash.tres`, `data/weapons/hourglass.tres`, `locale/strings.csv`
+
+**Interfaces:**
+- Consumes: `Weapon`, `knife.gd`, `projectile_weapon.gd`, `Projectile` (Task 9), `Run.weapon_nodes`, `UpgradeRoller` (Task 5).
+- Produces:
+  - `Weapon.shoot_nearest(count: int, spread: float, size: float)` — fires `count` projectiles at the nearest enemy, fanned out by `spread` radians, using the weapon's speed/pierce/duration/color.
+  - `bayonet.gd` (extends `knife.gd`): every swing also shoots `data.amount` piercing shots at the nearest enemy; fires whenever any enemy exists.
+  - `res://data/weapons/bayonet.tres` (evolution of pistol + knife, `max_level = 1`).
+  - Base weapons and rituals have `max_level = 8`.
+
+- [ ] **Step 1: Write the failing test `tests/test_evolutions.gd`**
+
+```gdscript
+extends GutTest
+
+const DataFiles := preload("res://tests/data_files.gd")
+const RUN_SCENE := preload("res://scenes/main/run.tscn")
+const PISTOL := preload("res://data/weapons/pistol.tres")
+const KNIFE := preload("res://data/weapons/knife.tres")
+const BAYONET := preload("res://data/weapons/bayonet.tres")
+
+const WEAPON_MAX_LEVEL := 8
+const PASSIVE_MAX_LEVEL := 5
+
+
+func _data_of(type: Script) -> Array[Resource]:
+	var result: Array[Resource] = []
+	for res in DataFiles.all_resources():
+		if is_instance_of(res, type):
+			result.append(res)
+	return result
+
+
+func test_max_levels_follow_the_spec() -> void:
+	for res in _data_of(WeaponData):
+		var weapon := res as WeaponData
+		var expected := 1 if weapon.is_evolution() else WEAPON_MAX_LEVEL
+		assert_eq(weapon.max_level, expected, "%s max_level" % weapon.id)
+	for res in _data_of(PassiveData):
+		assert_eq((res as PassiveData).max_level, PASSIVE_MAX_LEVEL, "%s max_level" % (res as PassiveData).id)
+
+
+func test_each_item_belongs_to_at_most_one_recipe() -> void:
+	var seen := {}
+	for res in _data_of(WeaponData):
+		for base in (res as WeaponData).evolves_from:
+			assert_false(seen.has(base), "%s is in two evolution recipes" % base.id)
+			seen[base] = true
+
+
+func test_evolution_bases_are_weapons() -> void:
+	# Loadout consumes evolution bases; a passive base would silently lose its bonus.
+	for res in _data_of(WeaponData):
+		for base in (res as WeaponData).evolves_from:
+			assert_true(base is WeaponData, "%s: evolves_from must hold WeaponData only" % (res as WeaponData).id)
+
+
+func test_bayonet_recipe_is_pistol_and_knife() -> void:
+	assert_eq(BAYONET.evolves_from.size(), 2)
+	assert_has(BAYONET.evolves_from, PISTOL)
+	assert_has(BAYONET.evolves_from, KNIFE)
+
+
+func _run_with_bayonet() -> Run:
+	var run: Run = add_child_autofree(RUN_SCENE.instantiate())
+	run.spawner.enabled = false
+	for i in KNIFE.max_level:
+		run.player.loadout.apply(KNIFE)
+	while run.player.loadout.can_level(PISTOL):
+		run.player.loadout.apply(PISTOL)
+	return run
+
+
+func test_bayonet_is_offered_and_replaces_pistol_and_knife() -> void:
+	var run := _run_with_bayonet()
+	var pool: Array[UpgradeData] = [PISTOL, KNIFE, BAYONET]
+	assert_has(UpgradeRoller.roll(pool, run.player.loadout, RandomNumberGenerator.new()), BAYONET)
+	run.player.loadout.apply(BAYONET)
+	assert_true(run.weapon_nodes.has(BAYONET))
+	assert_false(run.weapon_nodes.has(PISTOL))
+	assert_false(run.weapon_nodes.has(KNIFE))
+
+
+func test_bayonet_slashes_and_shoots() -> void:
+	var run := _run_with_bayonet()
+	run.player.loadout.apply(BAYONET)
+	run.player.facing = Vector2.LEFT
+	var data := EnemyData.new()
+	data.max_hp = 1000.0
+	data.speed = 0.0
+	data.contact_dps = 0.0
+	var front := run.spawner.spawn(data, 1.0)
+	front.global_position = run.player.global_position + Vector2(-20, 0)
+	for i in 3:
+		await get_tree().physics_frame
+	assert_gt(run.weapon_nodes[BAYONET].shots, 0)
+	assert_lt(front.hp, 1000.0)
+	assert_gt(run.projectile_pool.active.size(), 0, "the swing also fires shots")
+```
+
+- [ ] **Step 2: Run and verify it fails**
+
+```bash
+tools/test.sh -gtest=res://tests/test_evolutions.gd; echo "exit=$?"
+```
+Expected: fails to load (`bayonet.tres` missing).
+
+- [ ] **Step 3: Share the shooting code in `scenes/weapons/weapon.gd`**
+
+Add this method after `hit()`:
+```gdscript
+## Fires `count` projectiles at the nearest enemy, fanned out by `spread` radians.
+func shoot_nearest(count: int, spread: float, size: float) -> void:
+	var target := Targeting.nearest(global_position, run.enemy_pool.active)
+	var aim := global_position.direction_to(target.global_position)
+	for i in count:
+		var offset := (i - (count - 1) / 2.0) * spread
+		var projectile := run.projectile_pool.acquire() as Projectile
+		projectile.launch(self, global_position, aim.rotated(offset), data.speed, size, data.pierce, data.duration, data.color, run.projectile_pool)
+```
+
+Replace the body of `_fire` in `scenes/weapons/projectile_weapon.gd` so the file reads:
+```gdscript
+extends Weapon
+## Fires data.amount projectiles at the nearest enemy, fanned out by `spread` radians.
+
+@export var spread := 0.12
+
+
+## Hold fire (and SAN) until the nearest enemy is within reach.
+func _has_target() -> bool:
+	var target := Targeting.nearest(global_position, run.enemy_pool.active)
+	return target != null and global_position.distance_to(target.global_position) <= data.speed * data.duration
+
+
+func _fire(lvl: int) -> void:
+	shoot_nearest(data.amount_at(lvl), spread, data.area_at(lvl))
+```
+
+- [ ] **Step 4: Write the Baioneta**
+
+`scenes/weapons/bayonet.gd`:
+```gdscript
+extends "res://scenes/weapons/knife.gd"
+## Evolution of Pistola + Faca: every swing also fires data.amount piercing shots at
+## the nearest enemy. Swings whenever any enemy exists, not only when one is in front.
+
+const SHOT_RADIUS := 3.0
+const SHOT_SPREAD := 0.15
+
+
+func _has_target() -> bool:
+	return not run.enemy_pool.active.is_empty()
+
+
+func _fire(lvl: int) -> void:
+	super(lvl)
+	shoot_nearest(data.amount_at(lvl), SHOT_SPREAD, SHOT_RADIUS)
+```
+
+`scenes/weapons/bayonet.tscn`:
+```ini
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/bayonet.gd" id="1_bayonet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slash"]
+resource_local_to_scene = true
+size = Vector2(60, 36)
+
+[node name="Bayonet" type="Node2D"]
+script = ExtResource("1_bayonet")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_slash")
+```
+
+`data/weapons/bayonet.tres` (color `f9c22b`):
+```ini
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bayonet.tscn" id="2_scene"]
+[ext_resource type="Resource" path="res://data/weapons/pistol.tres" id="3_pistol"]
+[ext_resource type="Resource" path="res://data/weapons/knife.tres" id="4_knife"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="5_upgrade"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = &"bayonet"
+name_key = "WEAPON_BAYONET_NAME"
+description_key = "WEAPON_BAYONET_DESC"
+max_level = 1
+scene = ExtResource("2_scene")
+element = 0
+is_ritual = false
+damage = 30.0
+damage_per_level = 0.0
+cooldown = 0.6
+amount = 3
+area = 60.0
+speed = 300.0
+duration = 1.2
+pierce = 3
+color = Color(0.976, 0.761, 0.169, 1)
+evolves_from = Array[ExtResource("5_upgrade")]([ExtResource("3_pistol"), ExtResource("4_knife")])
+```
+
+- [ ] **Step 5: Raise max levels to 8**
+
+Set `max_level = 8` in `data/weapons/pistol.tres`, `knife.tres`, `ash.tres` and `hourglass.tres`. In `hourglass.tres` also change `area_per_level = 8.0` to `area_per_level = 6.0` (keeps the level-8 zone at 82 px). Leave `final_hour.tres` at `max_level = 1`.
+
+- [ ] **Step 6: Add strings to `locale/strings.csv`**
+
+```csv
+WEAPON_BAYONET_NAME,Baioneta,Bayonet
+WEAPON_BAYONET_DESC,Evolução: corta à frente e atira balas que atravessam,Evolution: slashes ahead and fires piercing shots
+```
+
+- [ ] **Step 7: Import, run all, verify pass**
+
+```bash
+godot --headless --import
+tools/test.sh; echo "exit=$?"
+```
+Expected: all pass, `exit=0`.
+
+- [ ] **Step 8: Commit**
+
+```bash
+git add scenes/weapons data/weapons locale/strings.csv tests/
+git commit -m "feat: raise weapon levels to 8 and add the Bayonet evolution"
+```
+(with the attribution trailer)
 
 ---
 
@@ -4376,13 +4644,14 @@ Replace the file with:
 [ext_resource type="Resource" path="res://data/passives/move_speed.tres" id="13_speed"]
 [ext_resource type="Resource" path="res://data/passives/weapon_damage.tres" id="14_weapon_damage"]
 [ext_resource type="Resource" path="res://data/passives/ritual_damage.tres" id="15_ritual_damage"]
+[ext_resource type="Resource" path="res://data/weapons/bayonet.tres" id="16_bayonet"]
 
 [resource]
 script = ExtResource("1_config")
 map = ExtResource("2_map")
 element_chart = ExtResource("3_chart")
 starting_weapon = ExtResource("4_pistol")
-upgrades = Array[ExtResource("5_upgrade")]([ExtResource("4_pistol"), ExtResource("6_knife"), ExtResource("7_ash"), ExtResource("8_hourglass"), ExtResource("9_final_hour"), ExtResource("10_max_hp"), ExtResource("11_san_regen"), ExtResource("12_pickup"), ExtResource("13_speed"), ExtResource("14_weapon_damage"), ExtResource("15_ritual_damage")])
+upgrades = Array[ExtResource("5_upgrade")]([ExtResource("4_pistol"), ExtResource("6_knife"), ExtResource("7_ash"), ExtResource("8_hourglass"), ExtResource("9_final_hour"), ExtResource("16_bayonet"), ExtResource("10_max_hp"), ExtResource("11_san_regen"), ExtResource("12_pickup"), ExtResource("13_speed"), ExtResource("14_weapon_damage"), ExtResource("15_ritual_damage")])
 ```
 
 - [ ] **Step 10: Add strings to `locale/strings.csv`**
@@ -4959,7 +5228,8 @@ Run on the web build (local server or itch.io). Tick every box before closing a 
 - [ ] SAN drops when rituals fire; rituals stop at low SAN while Pistola/Faca keep firing; SAN regenerates.
 - [ ] Each of the 5 creatures shows up over time; waves get denser.
 - [ ] XP drops fly to the player; level-up pauses and offers 3 different choices; keyboard works in the panel.
-- [ ] Cinza Lenta + Ampulheta at level 5 → Hora Final is offered; after picking it, both are gone and the zone follows the player.
+- [ ] Cinza Lenta + Ampulheta at level 8 → Hora Final is offered; after picking it, both are gone and the zone follows the player.
+- [ ] Pistola + Faca at level 8 → Baioneta is offered; it slashes ahead and fires piercing shots.
 - [ ] The boss appears at 18:00, dashes, and its bar shows at the bottom; killing it shows "Vitória".
 - [ ] "Jogar de novo" starts a fresh run.
 - [ ] With `?fps`, fps stays at 60 with 300+ enemies late in the run.
