@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_data.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/data/spawn_phase.gd" id="2_phase"]
+
+[resource]
+script = ExtResource("1_map")
+id = &"sangue"
+name_key = "MAP_SANGUE_NAME"
+element = 1
+ground_color_a = Color(0.180, 0.133, 0.184, 1)
+ground_color_b = Color(0.243, 0.208, 0.275, 1)
+phases = Array[ExtResource("2_phase")]([])
+boss_time = 1080.0
+max_enemies = 400
