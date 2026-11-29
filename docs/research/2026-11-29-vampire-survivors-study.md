@@ -216,3 +216,14 @@ O VS tem uns 10 "padrões de ataque" que cobrem o gênero. Abaixo, cada padrão,
 5. **Limite de espaços** (6 armas + 6 passivos): sim ou não?
 6. **Moedas + loja permanente** junto com o NEX do M5, ou uma moeda só?
 7. **Quantidade na Faca e na Ampulheta** (2º golpe e 2ª zona) pra que o passivo de quantidade faça sentido: aprova?
+
+## 9. Decisões do Kowa (2026-11-29)
+
+1. **Fechar o M1:** o Kowa joga com `?speed=4&fps` até o chefe e, vendo vitória ou derrota funcionando, o M1 fecha.
+2. **Marco:** novo marco **M1.5 "Clareza e itens"** antes do M2, com os itens 1–6 do §1.
+3. **Cura:** item de cura no mapa, passivo de regeneração e cura ao subir de nível. Rituais podem curar também (ex.: um ritual que rouba vida, a definir na lore).
+4. **Evolução arma + passivo:** **não**. Evoluções continuam só entre armas e rituais.
+5. **Espaços:** **6 armas/rituais + 6 passivos**. Quando enchem, só aparecem upgrades do que tu já tem.
+6. **Meta:** **moedas da run compram stats permanentes**; **NEX desbloqueia conteúdo** (classes, mapas, armas). Fica no M5.
+7. **Quantidade:** a Faca ganha um 2º golpe (pra trás) e a Ampulheta ganha uma zona extra perto de um inimigo, então "+1 projétil" vale pra todas as armas.
+8. **Regra dos passivos:** todo passivo afeta pelo menos 2 armas base (teste automático), e o level up só oferece um passivo se ele afeta alguma arma que tu tem.

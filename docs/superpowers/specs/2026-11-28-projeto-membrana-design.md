@@ -48,6 +48,8 @@ You play an original **agent of the Ordo Realitas** holding back waves of parano
 3. On level up, pick 1 of 3 upgrades: new weapon/ritual, upgrade an owned one, or a passive.
 4. **Evolution** (decided 2026-11-29, Vampire Survivors style): weapons and rituals level up to **8**, passives to **5**. Two specific items at max level unlock an evolved form, which replaces both. Any pair can be a recipe: weapon+weapon (e.g. Pistola+Faca → Baioneta), ritual+ritual (Cinza Lenta+Ampulheta → Hora Final), weapon+ritual. **Each item belongs to at most one recipe.**
    - Weapon+ritual evolutions: the shots take the ritual's Element and get the ritual damage bonus, but don't spend SAN.
+   - Build slots (decided 2026-11-29): **6 weapons/rituals + 6 passives**. When full, the level-up only offers items already owned.
+   - Passives change global stats (damage, cooldown, area, amount, duration, SAN cost...). Every passive must affect at least 2 base weapons (tested), and the level-up only offers a passive that affects an owned weapon. Evolutions stay weapon/ritual only (no passive recipes).
    - Rituals of different Elements can combine (e.g. Morte+Energia), as in the lore. The evolved ritual carries both Elements and, against each target, uses the better of the two multipliers. (M4: needs a second Element on WeaponData.)
 5. Difficulty ramps over time; a boss appears at the end. Defeating it ends the run as a win.
 6. Death or win → results screen → NEX gained → back to the hub (the title screen until the hub exists in M5).
@@ -63,9 +65,14 @@ You play an original **agent of the Ordo Realitas** holding back waves of parano
 - Element advantages follow the lore cycle, where each Element oppresses the next: **Morte → Sangue → Conhecimento → Energia → Morte**. Medo is outside the cycle. Kowa decided this on 2026-11-29; the cycle was found in fan material and must be confirmed against the official book. We use only the relationship, never official wording or tables. The multiplier values are our own: they live in `data/element_chart.tres` and are tuned in playtests.
 - Rituals are original (our names and effects). Official rituals are not used (§2: no official text or stat blocks).
 
+### 3.4b Healing and pickups (decided 2026-11-29)
+- Healing sources: a heal pickup on the map, a regeneration passive, a small heal on level-up, and rituals that heal (e.g. life steal; lore by Kowa).
+- Pickups drop from breakable props (and rarely from enemies): heal, XP magnet, area explosion, freeze, coins (once the shop exists), chests from elites/boss.
+
 ### 3.5 Meta-progression
 - NEX earned per run (based on time survived, kills, boss).
-- NEX thresholds unlock: classes, starting weapons/rituals, maps, permanent passives.
+- NEX thresholds unlock content: classes, starting weapons/rituals, maps.
+- Coins collected in runs buy permanent stat upgrades in a shop (damage, max PV, regeneration, cooldown, area, etc.; price rises per level, refundable). Decided 2026-11-29.
 - Saved locally (`user://save.json`), versioned for migrations.
 
 ### 3.6 Platforms, input and languages
@@ -168,8 +175,18 @@ Each milestone has an exit criterion. A milestone is done only when its criterio
 - [ ] Decide pixel art resolution and palette → `docs/art-guide.md`.
 - **Exit:** a full 20-minute run is playable start to boss in the web build at 60 fps with 300 enemies.
 
+### M1.5 — Clarity and items (added 2026-11-29 after the M1 playtest)
+Reference: `docs/research/2026-11-29-vampire-survivors-study.md` (§1 items 1–6, §9 decisions).
+- [ ] Level-up cards show what the next level changes, generated from data.
+- [ ] HUD shows owned weapons/rituals and passives with their levels (text placeholders until art).
+- [ ] Pause with a full stats screen (pause itself was M2; moved here).
+- [ ] Healing: heal pickup, regeneration passive, small heal on level-up.
+- [ ] New passives (cooldown, area, amount, duration, SAN cost, max SAN, armor); knife and hourglass support amount; passive rule tests; 6 + 6 slots.
+- [ ] Breakable props dropping pickups (heal, magnet, explosion, freeze).
+- **Exit:** in a playtest, Kowa can tell what each level-up does, see his build and stats, and heal; a normal-speed run reaches the boss more often than not.
+
 ### M2 — Public MVP + call for artists
-- [ ] Title, pause, settings, results screens.
+- [ ] Title, settings, results screens (pause moved to M1.5).
 - [ ] PT-BR + EN complete.
 - [ ] Seal, AI notice, sensitive-content notice, disclaimer (in game and on itch.io).
 - [ ] Desktop builds (Win/macOS/Linux) on tag.

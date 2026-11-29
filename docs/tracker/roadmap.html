@@ -43,7 +43,7 @@ header { display: grid; gap: 10px; }
 @keyframes pulse { 50% { opacity: .3; } }
 
 /* milestone strip */
-.strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .strip a { display: grid; gap: 6px; text-decoration: none; color: var(--muted); font: 500 .8rem var(--mono); }
 .strip .seg { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .strip .seg > i { display: block; height: 100%; background: var(--accent); }
@@ -114,13 +114,14 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
   <header>
     <div class="eyebrow">Projeto Membrana · Roadmap</div>
     <h1>Do setup ao lançamento 1.0</h1>
-    <div class="now"><span class="dot"></span>M1: todo o código pronto e revisado. Falta teu playtest de 20 min pra fechar</div>
+    <div class="now"><span class="dot"></span>M1: código pronto e jogado por ti. Falta ver o chefe com ?speed=4 pra fechar; depois vem o M1.5</div>
   </header>
 
   <nav aria-label="Milestones">
     <ol class="strip">
       <li><a href="#m0"><div class="seg"><i style="width:100%;background:var(--done)"></i></div>M0 <span class="lbl">Setup</span></a></li>
       <li><a class="cur" href="#m1"><div class="seg"><i style="width:93%"></i></div>M1 <span class="lbl">Core</span></a></li>
+      <li><a href="#m15"><div class="seg"><i style="width:0"></i></div>M1.5 <span class="lbl">Clareza</span></a></li>
       <li><a href="#m2"><div class="seg"><i style="width:0"></i></div>M2 <span class="lbl">MVP</span></a></li>
       <li><a href="#m3"><div class="seg"><i style="width:0"></i></div>M3 <span class="lbl">Arte</span></a></li>
       <li><a href="#m4"><div class="seg"><i style="width:0"></i></div>M4 <span class="lbl">Elementos</span></a></li>
@@ -133,8 +134,8 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
   <section class="turn" aria-labelledby="turn-h">
     <h2 id="turn-h">Tua vez</h2>
     <ol>
-      <li><strong>Jogar uma run completa (20 min) no build web</strong> e seguir o checklist em <code>docs/playtest-checklist.md</code>. Na pasta do projeto:
-        <ul><li><code>godot --headless --export-release "Web" build/web/index.html</code></li><li><code>python3 -m http.server 8060 --directory build/web</code></li><li>Abrir <code>http://localhost:8060/?fps</code> no Chrome (o canto mostra fps, inimigos e XP)</li></ul></li>
+      <li><strong>Fechar o M1: jogar com velocidade 4× até o chefe</strong> e ver vitória ou derrota funcionando. Na pasta do projeto:
+        <ul><li><code>godot --headless --export-release "Web" build/web/index.html</code></li><li><code>python3 -m http.server 8060 --directory build/web</code></li><li>Abrir <code>http://localhost:8060/?speed=4&amp;fps</code> no Chrome (o chefe chega em ~4,5 min)</li></ul></li>
       <li><strong>Stress test no teu Chrome</strong>: abrir <code>http://localhost:8060/?stress</code>, esperar ~40 s e me passar a linha <code>STRESS_RESULT</code> do console.</li>
       <li><strong>Conferir no livro o ciclo dos Elementos</strong>: Morte → Sangue → Conhecimento → Energia → Morte.</li>
       <li><strong>Conferir que "Cinza Lenta", "Ampulheta" e "Hora Final" não são nomes de rituais oficiais.</strong></li>
@@ -256,8 +257,27 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
         <div class="sha mono">b8d78cc · d0b4bd9</div></div></li>
       <li class="task wait"><div class="rail"><span class="node">14</span></div><div class="body">
         <div class="head"><h3>Critério de saída</h3><span class="chip c-wait">esperando o Kowa</span></div>
-        <ul class="steps"><li class="ok">Checklist de playtest (<code>docs/playtest-checklist.md</code>)</li><li class="ok">Revisão final do branch: 3 problemas de run longa corrigidos (limite de resíduo, SAN justa entre rituais, <code>?speed</code>) · 119 testes</li><li class="me">Jogar uma run completa de 20 min no build web <span class="who">KOWA</span></li><li class="me">Conferir o ciclo dos Elementos no livro <span class="who">KOWA</span></li><li>Merge dev → main com teu OK</li></ul>
+        <ul class="steps"><li class="ok">Checklist de playtest (<code>docs/playtest-checklist.md</code>)</li><li class="ok">Revisão final do branch: 3 problemas de run longa corrigidos (limite de resíduo, SAN justa entre rituais, <code>?speed</code>) · 119 testes</li><li class="ok">Primeira run do Kowa: divertido, morreu aos 7 min; feedback virou o estudo do VS e o M1.5</li><li class="me">Ver o chefe com <code>?speed=4</code> <span class="who">KOWA</span></li><li class="me">Conferir o ciclo dos Elementos no livro <span class="who">KOWA</span></li><li>Merge dev → main com teu OK</li></ul>
         <div class="sha mono">32f7fea · 9da8f96</div></div></li>
+    </ol>
+  </details>
+
+  <!-- M1.5 -->
+  <details class="ms" id="m15" open>
+    <summary class="ms-head"><span class="ms-num">M1.5</span><h2 id="m15-h">Clareza e itens</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></summary>
+    <div class="exit"><b>Saída</b>No playtest tu entende o que cada level up faz, vê teu build e teus status, consegue se curar, e uma run em velocidade normal chega no chefe na maioria das vezes.</div>
+    <p class="planline">Nasceu do teu playtest do M1. Base: <code>docs/research/2026-11-29-vampire-survivors-study.md</code></p>
+    <div class="sub">Tarefas (rascunho)</div>
+    <ol class="draft">
+      <li>Descrição do próximo nível <span>— a carta do level up diz o que muda ("Nível 3: +1 projétil"), gerado dos dados</span></li>
+      <li>Build no HUD <span>— armas, rituais e passivos com nível (texto até a arte chegar)</span></li>
+      <li>Pausa com tela de status <span>— dano de arma +115%, recarga, área… (a pausa veio do M2)</span></li>
+      <li>Cura <span>— item de cura no mapa, passivo de regeneração, cura ao subir de nível</span></li>
+      <li>Passivos novos <span>— recarga, área, quantidade, duração, custo de SAN, SAN máx, armadura; Faca com 2º golpe e Ampulheta com 2ª zona; limite 6 + 6</span></li>
+      <li>Regra dos passivos <span>— cada um afeta 2+ armas (teste); só é oferecido se afeta algo teu</span></li>
+      <li>Objetos quebráveis <span>— dropam cura, ímã de XP, explosão, congelar</span></li>
+      <li>Nomes e lore dos itens novos <span>— passivos, itens do mapa, objetos quebráveis</span><span class="k">KOWA</span></li>
+      <li>Playtest <span>— run em velocidade normal até o chefe</span><span class="k">KOWA</span></li>
     </ol>
   </details>
 
@@ -267,7 +287,7 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
     <div class="exit"><b>Saída</b>Página pública no itch.io com builds web e desktop, chamada de artistas postada e pelo menos uma conversa com contribuidor começada.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
-      <li>Telas <span>— título, pausa, configurações e resultados</span></li>
+      <li>Telas <span>— título, configurações e resultados (com dano por arma); a pausa foi pro M1.5</span></li>
       <li>Save e configurações <span>— <code>user://save.json</code> versionado com volume, idioma, tremor de tela e tela cheia</span></li>
       <li>Idioma <span>— padrão pelo idioma do sistema + seletor; PT-BR e EN completos</span></li>
       <li>Avisos legais no jogo <span>— selo, aviso de IA, conteúdo sensível na primeira abertura, disclaimer</span></li>
@@ -313,7 +333,8 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
     <div class="exit"><b>Saída</b>Um save novo consegue liberar as três classes e todos os mapas jogando.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
-      <li>NEX por run <span>— cálculo por tempo, abates e chefe (teste) + passivo "mais NEX"</span></li>
+      <li>NEX por run <span>— cálculo por tempo, abates e chefe (teste) + passivo "mais NEX"; NEX libera conteúdo</span></li>
+      <li>Moedas e loja permanente <span>— moedas da run compram stats permanentes (decidido no estudo do VS)</span></li>
       <li>Save com migração <span>— NEX e desbloqueios no save, migração de versão (teste)</span></li>
       <li>Tela de hub <span>— substitui a volta para a tela de título</span></li>
       <li>Classes <span>— Combatente, Especialista e Ocultista com kits e passivas</span></li>
