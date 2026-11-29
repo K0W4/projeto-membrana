@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"swarm"
+name_key = "ENEMY_SWARM_NAME"
+element = 1
+max_hp = 3.0
+speed = 95.0
+contact_dps = 4.0
+xp_value = 1
+radius = 3.0
+sides = 0
+color = Color(0.965, 0.506, 0.506, 1)

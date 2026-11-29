@@ -11,6 +11,7 @@ var active: Array[Node] = []
 var _idle: Array[Node] = []
 
 
+## Call from _process/_physics_process, not from physics callbacks (area_entered etc.) when the pooled scene is a physics object.
 func acquire() -> Node:
 	var node: Node = _idle.pop_back() if not _idle.is_empty() else _create()
 	node.process_mode = Node.PROCESS_MODE_INHERIT

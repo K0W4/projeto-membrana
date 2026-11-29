@@ -1,7 +1,7 @@
 class_name Player
 extends Node2D
 ## The agent. Moves with GameInput, owns PV (Health), SAN (Sanity) and the Loadout,
-## and turns passive levels into stats.
+## and turns passive levels into stats. Touching enemies deal contact_dps per second.
 
 signal died
 
@@ -16,6 +16,7 @@ var pickup_radius := 0.0
 var weapon_damage_multiplier := 1.0
 var ritual_damage_multiplier := 1.0
 var facing := Vector2.RIGHT
+var invulnerable := false  ## stress test only
 
 @onready var _hurtbox: Area2D = $Hurtbox
 
@@ -41,6 +42,19 @@ func _physics_process(delta: float) -> void:
 		facing = input.normalized()
 	position += input * move_speed * delta
 	sanity.tick(delta)
+	_take_contact_damage(delta)
+
+
+func _take_contact_damage(delta: float) -> void:
+	if invulnerable:
+		return
+	var dps := 0.0
+	for area in _hurtbox.get_overlapping_areas():
+		var enemy := area as Enemy
+		if enemy != null and enemy.hp > 0.0:
+			dps += enemy.data.contact_dps
+	if dps > 0.0:
+		health.take_damage(dps * delta)
 
 
 func _apply_passives() -> void:

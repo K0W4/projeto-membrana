@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"heart"
+name_key = "BOSS_HEART_NAME"
+element = 1
+max_hp = 6000.0
+speed = 40.0
+contact_dps = 40.0
+xp_value = 0
+radius = 24.0
+sides = 8
+color = Color(0.514, 0.110, 0.365, 1)
+is_boss = true
+dash_interval = 4.0
+dash_duration = 0.6
+dash_speed_multiplier = 3.5

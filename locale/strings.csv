@@ -2,3 +2,9 @@ keys,pt_BR,en
 GAME_TITLE,Projeto Membrana,Project Membrana
 PLAY,Jogar,Play
 MAP_SANGUE_NAME,Sangue,Blood
+ENEMY_CLOT_NAME,Coágulo,Clot
+ENEMY_CRAWLER_NAME,Rastejante Rubro,Crimson Crawler
+ENEMY_VEIN_NAME,Veia Errante,Wandering Vein
+ENEMY_BRUTE_NAME,Bruto Hemático,Hematic Brute
+ENEMY_SWARM_NAME,Enxame de Gotas,Droplet Swarm
+BOSS_HEART_NAME,Coração Insaciável,Insatiable Heart

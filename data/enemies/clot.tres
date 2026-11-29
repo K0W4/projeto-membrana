@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"clot"
+name_key = "ENEMY_CLOT_NAME"
+element = 1
+max_hp = 8.0
+speed = 35.0
+contact_dps = 8.0
+xp_value = 1
+radius = 6.0
+sides = 0
+color = Color(0.702, 0.220, 0.192, 1)

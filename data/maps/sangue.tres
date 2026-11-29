@@ -2,6 +2,61 @@
 
 [ext_resource type="Script" path="res://scripts/data/map_data.gd" id="1_map"]
 [ext_resource type="Script" path="res://scripts/data/spawn_phase.gd" id="2_phase"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="3_enemy"]
+[ext_resource type="Resource" path="res://data/enemies/clot.tres" id="4_clot"]
+[ext_resource type="Resource" path="res://data/enemies/crawler.tres" id="5_crawler"]
+[ext_resource type="Resource" path="res://data/enemies/vein.tres" id="6_vein"]
+[ext_resource type="Resource" path="res://data/enemies/brute.tres" id="7_brute"]
+[ext_resource type="Resource" path="res://data/enemies/swarm.tres" id="8_swarm"]
+[ext_resource type="Resource" path="res://data/enemies/heart.tres" id="9_heart"]
+
+[sub_resource type="Resource" id="Resource_phase0"]
+script = ExtResource("2_phase")
+start_time = 0.0
+enemies = Array[ExtResource("3_enemy")]([ExtResource("4_clot")])
+spawn_interval = 1.0
+batch_size = 2
+hp_multiplier = 1.0
+
+[sub_resource type="Resource" id="Resource_phase1"]
+script = ExtResource("2_phase")
+start_time = 120.0
+enemies = Array[ExtResource("3_enemy")]([ExtResource("4_clot"), ExtResource("5_crawler")])
+spawn_interval = 0.9
+batch_size = 3
+hp_multiplier = 1.0
+
+[sub_resource type="Resource" id="Resource_phase2"]
+script = ExtResource("2_phase")
+start_time = 300.0
+enemies = Array[ExtResource("3_enemy")]([ExtResource("4_clot"), ExtResource("5_crawler"), ExtResource("6_vein")])
+spawn_interval = 0.8
+batch_size = 4
+hp_multiplier = 1.2
+
+[sub_resource type="Resource" id="Resource_phase3"]
+script = ExtResource("2_phase")
+start_time = 540.0
+enemies = Array[ExtResource("3_enemy")]([ExtResource("5_crawler"), ExtResource("6_vein"), ExtResource("7_brute")])
+spawn_interval = 0.7
+batch_size = 5
+hp_multiplier = 1.5
+
+[sub_resource type="Resource" id="Resource_phase4"]
+script = ExtResource("2_phase")
+start_time = 780.0
+enemies = Array[ExtResource("3_enemy")]([ExtResource("6_vein"), ExtResource("7_brute"), ExtResource("8_swarm")])
+spawn_interval = 0.6
+batch_size = 7
+hp_multiplier = 2.0
+
+[sub_resource type="Resource" id="Resource_phase5"]
+script = ExtResource("2_phase")
+start_time = 960.0
+enemies = Array[ExtResource("3_enemy")]([ExtResource("4_clot"), ExtResource("5_crawler"), ExtResource("6_vein"), ExtResource("7_brute"), ExtResource("8_swarm")])
+spawn_interval = 0.5
+batch_size = 8
+hp_multiplier = 2.5
 
 [resource]
 script = ExtResource("1_map")
@@ -10,6 +65,7 @@ name_key = "MAP_SANGUE_NAME"
 element = 1
 ground_color_a = Color(0.180, 0.133, 0.184, 1)
 ground_color_b = Color(0.243, 0.208, 0.275, 1)
-phases = Array[ExtResource("2_phase")]([])
+phases = Array[ExtResource("2_phase")]([SubResource("Resource_phase0"), SubResource("Resource_phase1"), SubResource("Resource_phase2"), SubResource("Resource_phase3"), SubResource("Resource_phase4"), SubResource("Resource_phase5")])
+boss = ExtResource("9_heart")
 boss_time = 1080.0
 max_enemies = 400
