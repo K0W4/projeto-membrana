@@ -23,3 +23,4 @@ Design spec: [docs/superpowers/specs/2026-11-28-projeto-membrana-design.md](docs
 ## License
 
 Code: MIT (see `LICENSE`). Assets are **not** covered by MIT. Each asset follows the terms recorded in `assets/manifest.csv`.
+
