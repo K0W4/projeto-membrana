@@ -102,7 +102,7 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
   <header>
     <div class="eyebrow">Projeto Membrana · Roadmap</div>
     <h1>Do setup ao lançamento 1.0</h1>
-    <div class="now"><span class="dot"></span>M0 concluído. Próximo: plano do M1, num chat novo, na branch dev</div>
+    <div class="now"><span class="dot"></span>Plano do M1 escrito (14 tasks). Próximo: executar a Task 1 com subagentes</div>
   </header>
 
   <nav aria-label="Milestones">
@@ -116,13 +116,14 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
       <li><a href="#m6"><div class="seg"><i style="width:0"></i></div>M6 <span class="lbl">1.0</span></a></li>
     </ol>
   </nav>
-  <p class="legend">Fluxo: trabalho na branch <code>dev</code>; <code>dev</code> → <code>main</code> só no fim de cada milestone, com teu OK. O M0 segue o plano de verdade. As tarefas do M1 ao M6 são um rascunho tirado da spec: quando cada milestone começar, o plano detalhado dela substitui o rascunho e pode mudar a lista.</p>
+  <p class="legend">Fluxo: trabalho na branch <code>dev</code>; <code>dev</code> → <code>main</code> só no fim de cada milestone, com teu OK. M0 e M1 seguem o plano de verdade. As tarefas do M2 ao M6 são um rascunho tirado da spec: quando cada milestone começar, o plano detalhado dela substitui o rascunho e pode mudar a lista.</p>
 
   <section class="turn" aria-labelledby="turn-h">
     <h2 id="turn-h">Tua vez</h2>
     <ol>
-      <li><strong>Abrir um chat novo (Opus) pro M1</strong>. Ele começa na branch <code>dev</code> e escreve o plano do M1.</li>
-      <li><strong>Decidir quando abrir o M1</strong>. A primeira tarefa dele é tua: resolução do pixel art e paleta.</li>
+      <li><strong>Revisar o plano do M1</strong> em <code>docs/superpowers/plans/2026-11-29-m1-playable-core.md</code> e dar o OK pra execução.</li>
+      <li><strong>Conferir no livro o ciclo dos Elementos</strong>: Morte → Sangue → Conhecimento → Energia → Morte. Achei em material de fã; se for diferente, só muda uma tabela.</li>
+      <li><strong>Gamepad</strong>: se conseguir um controle, testar uma run (não trava o M1).</li>
     </ol>
   </section>
 
@@ -175,23 +176,53 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
 
   <!-- M1 -->
   <section class="ms" id="m1" aria-labelledby="m1-h">
-    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-todo">a fazer</span><span class="chip c-plan">tarefas em rascunho</span></div>
+    <div class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 0/14 tasks</span></div>
     <div class="exit"><b>Saída</b>Uma run completa de 20 minutos, do início ao chefe, jogável no build web a 60 fps com 300 inimigos.</div>
-    <div class="sub">Tarefas (rascunho)</div>
-    <ol class="draft">
-      <li>Guia de arte <span>— resolução do pixel art, paleta, filtro nearest → <code>docs/art-guide.md</code></span><span class="k">DECISÃO TUA</span></li>
-      <li>Jogador <span>— movimento por teclado e controle, câmera, PV e dano (teste GUT)</span></li>
-      <li>Mapa de Sangue <span>— tileset provisório, arena grande ou infinita</span></li>
-      <li>Base de dados <span>— Resources de arma, ritual, inimigo e upgrade em <code>data/</code></span></li>
-      <li>SAN <span>— gasto, regeneração e barra na UI (testes GUT)</span></li>
-      <li>Armas e rituais <span>— 4 com disparo automático, pelo menos 2 gastando SAN</span></li>
-      <li>Criaturas <span>— 5 originais de Sangue + spawner de ondas por tempo</span></li>
-      <li>Object pooling <span>— inimigos, projéteis e XP reaproveitados</span></li>
-      <li>XP e level up <span>— drops, curva de XP, escolha 1 de 3 (testes: sem repetição, respeita nível máximo)</span></li>
-      <li>Evolução <span>— dois itens no máximo do mesmo Elemento liberam a forma evoluída (teste)</span></li>
-      <li>Chefe e fim de run <span>— chefe de Sangue, vitória/morte → tela de resultado simples</span></li>
-      <li>Stress test <span>— cena com 300 inimigos, fps anotado nas notas do M1</span></li>
-      <li>Critério de saída <span>— run de 20 min no build web a 60 fps</span></li>
+    <p class="planline">Plano: <code>docs/superpowers/plans/2026-11-29-m1-playable-core.md</code> · Decidido: 640×360, sprites 16px, paleta Resurrect 64, formas no código, mapa infinito, ciclo canônico dos Elementos</p>
+    <div class="sub">Tasks do plano</div>
+    <ol class="tasks">
+      <li class="task"><div class="rail"><span class="node">1</span></div><div class="body">
+        <div class="head"><h3>Guia de arte, tela e paleta</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li><code>docs/art-guide.md</code> + Resurrect 64</li><li>640×360, escala inteira, filtro nearest</li><li>Teste: toda cor do código e dos dados está na paleta</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">2</span></div><div class="body">
+        <div class="head"><h3>Regras de PV, SAN e XP</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Health, Sanity, Experience com testes GUT</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">3</span></div><div class="body">
+        <div class="head"><h3>Elementos e multiplicadores</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Ciclo Morte → Sangue → Conhecimento → Energia → Morte</li><li>Valores em <code>data/element_chart.tres</code></li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">4</span></div><div class="body">
+        <div class="head"><h3>Classes de dados</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Arma, passivo, inimigo, ondas, mapa, config da run</li><li>Teste: toda chave de texto dos dados traduzida</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">5</span></div><div class="body">
+        <div class="head"><h3>Loadout e sorteio do level up</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Escolha 1 de 3 sem repetição, respeita nível máximo</li><li>Evolução substitui as bases</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">6</span></div><div class="body">
+        <div class="head"><h3>Object pooling e alvo mais próximo</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Pool seguro em callbacks de física</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">7</span></div><div class="body">
+        <div class="head"><h3>Jogador, chão infinito e cena da run</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>WASD/setas + controle, câmera</li><li>Botão Jogar na tela de título</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">8</span></div><div class="body">
+        <div class="head"><h3>Criaturas de Sangue e spawner</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Coágulo, Rastejante Rubro, Veia Errante, Bruto Hemático, Enxame de Gotas</li><li>Chefe Coração Insaciável (investida) aos 18:00</li><li>6 fases de ondas, dano por contato</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">9</span></div><div class="body">
+        <div class="head"><h3>Base de armas, Pistola e Faca</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Projéteis em pool; rituais gastam SAN e esperam sem SAN</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">10</span></div><div class="body">
+        <div class="head"><h3>Rituais de Morte e evolução</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Cinza Lenta + Ampulheta → Hora Final</li><li>Morte causa +50% em Sangue</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">11</span></div><div class="body">
+        <div class="head"><h3>XP, level up, passivos e HUD</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Resíduo com ímã; painel pausa o jogo</li><li>6 passivos: PV, SAN, coleta, velocidade, dano de arma, dano de ritual</li><li>Barras de PV/SAN/XP, tempo, nível, abates, barra do chefe</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">12</span></div><div class="body">
+        <div class="head"><h3>Fim de run e resultado</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Morte → derrota, chefe morto → vitória, jogar de novo</li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">13</span></div><div class="body">
+        <div class="head"><h3>Flags de dev e stress test</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li><code>?stress</code>, <code>?speed=N</code>, <code>?fps</code></li><li>300 inimigos, fps anotado em <code>docs/milestones/m1-notes.md</code></li><li>Rodar o stress no teu Chrome <span class="who">KOWA</span></li></ul></div></li>
+      <li class="task"><div class="rail"><span class="node">14</span></div><div class="body">
+        <div class="head"><h3>Critério de saída</h3><span class="chip c-todo">a fazer</span></div>
+        <ul class="steps"><li>Checklist de playtest</li><li>Jogar uma run completa de 20 min no build web <span class="who">KOWA</span></li><li>Conferir o ciclo dos Elementos no livro <span class="who">KOWA</span></li><li>Merge dev → main com teu OK</li></ul></div></li>
     </ol>
   </section>
 
@@ -231,7 +262,7 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
     <div class="exit"><b>Saída</b>Os cinco mapas jogáveis e vencíveis.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
-      <li>Multiplicadores entre Elementos <span>— tabela em dados + teste de dano</span></li>
+      <li>Multiplicadores entre Elementos <span>— ajustar os valores da tabela (o sistema já vem do M1)</span></li>
       <li>Mapa de Morte <span>— criaturas originais + chefe</span></li>
       <li>Mapa de Conhecimento <span>— criaturas originais + chefe</span></li>
       <li>Mapa de Energia <span>— criaturas originais + chefe</span></li>
@@ -247,7 +278,7 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
     <div class="exit"><b>Saída</b>Um save novo consegue liberar as três classes e todos os mapas jogando.</div>
     <div class="sub">Tarefas (rascunho)</div>
     <ol class="draft">
-      <li>NEX por run <span>— cálculo por tempo, abates e chefe (teste)</span></li>
+      <li>NEX por run <span>— cálculo por tempo, abates e chefe (teste) + passivo "mais NEX"</span></li>
       <li>Save com migração <span>— NEX e desbloqueios no save, migração de versão (teste)</span></li>
       <li>Tela de hub <span>— substitui a volta para a tela de título</span></li>
       <li>Classes <span>— Combatente, Especialista e Ocultista com kits e passivas</span></li>
@@ -271,5 +302,5 @@ footer { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line
     </ol>
   </section>
 
-  <footer>Atualizado em 29/11/2026, 11h20 (horário de Brasília). Fonte: spec <code>2026-11-28-projeto-membrana-design.md</code> §6 e plano do M0. Repo <a href="https://github.com/K0W4/projeto-membrana">K0W4/projeto-membrana</a></footer>
+  <footer>Atualizado em 29/11/2026 (horário de Brasília). Fonte: spec <code>2026-11-28-projeto-membrana-design.md</code> §6 e planos do M0 e do M1. Repo <a href="https://github.com/K0W4/projeto-membrana">K0W4/projeto-membrana</a></footer>
 </div>

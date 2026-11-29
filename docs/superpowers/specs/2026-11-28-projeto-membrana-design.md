@@ -58,7 +58,8 @@ You play an original **agent of the Ordo Realitas** holding back waves of parano
 ### 3.4 Elements and world
 - One map per Element: **Sangue, Morte, Conhecimento, Energia**, with **Medo** as the final map.
 - Each map has original creatures (4–6 types) and one original boss of that Element.
-- Element advantages (damage multipliers between Elements) are our own design, not a copy of any official table. Exact values are defined in data files and tuned in playtests.
+- Element advantages follow the lore cycle, where each Element oppresses the next: **Morte → Sangue → Conhecimento → Energia → Morte**. Medo is outside the cycle. Kowa decided this on 2026-11-29; the cycle was found in fan material and must be confirmed against the official book. We use only the relationship, never official wording or tables. The multiplier values are our own: they live in `data/element_chart.tres` and are tuned in playtests.
+- Rituals are original (our names and effects). Official rituals are not used (§2: no official text or stat blocks).
 
 ### 3.5 Meta-progression
 - NEX earned per run (based on time survived, kills, boss).
@@ -72,7 +73,8 @@ You play an original **agent of the Ordo Realitas** holding back waves of parano
 
 ## 4. Art and audio
 
-- **Style:** pixel art (small sprites, limited palette). Target resolution and palette are decided in M1 and documented in `docs/art-guide.md` so every contributor matches.
+- **Style:** pixel art. Decided 2026-11-29: **640×360** base resolution with integer scaling, **16 px** base sprites, **Resurrect 64** palette, nearest filter. Details live in `docs/art-guide.md` so every contributor matches.
+- **M1 placeholders:** simple shapes drawn in code with palette colors (no image assets, no AI notice needed yet).
 - **AI as a placeholder:** AI-generated art is allowed in the free release, with the AI notice. Every AI asset is flagged in the manifest and is a candidate to be replaced by contributor art.
 - **Contributors:** illustrators/designers/musicians contribute for free with **full credit** (in-game credits, itch.io page, README). Each contribution needs a **written authorization** (a saved Discord/email message is enough) stating: the asset, permission to use it in this free game, and how they want to be credited. They keep their copyright.
 - **Audio:** original or properly licensed (CC0/CC-BY with credit). No official soundtrack.
@@ -203,6 +205,7 @@ Each milestone has an exit criterion. A milestone is done only when its criterio
 
 ## 7. Open questions (to resolve in their milestone)
 - Final game name (before M6; earlier if possible).
-- Pixel art resolution and palette (M1).
+- ~~Pixel art resolution and palette (M1).~~ Resolved 2026-11-29 (§4).
+- Confirm the Element cycle (§3.4) against the official book (Kowa, during M1).
 - Exact Element advantage values (M4 playtests).
 - Whether official creatures can be used (depends on Cellbit's answer in M3; default is original creatures).
