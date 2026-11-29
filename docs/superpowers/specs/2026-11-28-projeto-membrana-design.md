@@ -144,12 +144,12 @@ The name lives in: `project.godot` (`config/name`), `locale/strings.csv` (`GAME_
 Each milestone has an exit criterion. A milestone is done only when its criterion is met and verified.
 
 ### M0 — Setup
-- [ ] Install Godot 4 (latest stable) and record the version in README.
-- [ ] Create the Godot project with the layout in §5.2.
-- [ ] Add `LICENSE` (MIT), README with disclaimer, `assets/manifest.csv` (header only).
-- [ ] Install GUT, one passing sample test.
-- [ ] GitHub Actions: tests + manifest check + web export.
-- [ ] itch.io draft page (restricted/unlisted) and butler upload from CI.
+- [x] Install Godot 4 (latest stable) and record the version in README.
+- [x] Create the Godot project with the layout in §5.2.
+- [x] Add `LICENSE` (MIT), README with disclaimer, `assets/manifest.csv` (header only).
+- [x] Install GUT, one passing sample test.
+- [x] GitHub Actions: tests + manifest check + web export.
+- [x] itch.io draft page (restricted/unlisted) and butler upload from CI.
 - **Exit:** a push to `main` runs CI green and updates the draft itch.io page with an empty playable scene.
 
 ### M1 — Playable core (vertical slice)
