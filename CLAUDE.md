@@ -6,3 +6,9 @@
 - All player-facing strings go in `locale/strings.csv` (pt_BR + en), never hardcoded.
 - Run GUT tests before saying a task is done.
 - After opening the Godot editor, run `git status` and review changes to `project.godot` and `*.uid` files before committing.
+
+## Workflow (from M1 on)
+- Work on branch `dev`. Never commit milestone work directly on `main`.
+- Merge `dev` into `main` only at the end of each milestone, after its exit criterion passes and Kowa approves; `main` always holds the last finished milestone.
+- One Opus chat per milestone. When a milestone ends, close its chat and start the next milestone in a new one.
+- Opus does the thinking: writes the milestone plan, rules on ambiguities, reviews every task. Implementation tasks are dispatched to Sonnet subagents (superpowers:subagent-driven-development).
