@@ -114,14 +114,14 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
   <header>
     <div class="eyebrow">Projeto Membrana · Roadmap</div>
     <h1>Do setup ao lançamento 1.0</h1>
-    <div class="now"><span class="dot"></span>M1: run completa até o chefe comprovada (bot). Falta teu OK pro merge na main; depois vem o M1.5</div>
+    <div class="now"><span class="dot"></span>M1 concluído e na main. Próximo: plano do M1.5, num chat novo, na branch dev</div>
   </header>
 
   <nav aria-label="Milestones">
     <ol class="strip">
       <li><a href="#m0"><div class="seg"><i style="width:100%;background:var(--done)"></i></div>M0 <span class="lbl">Setup</span></a></li>
-      <li><a class="cur" href="#m1"><div class="seg"><i style="width:93%"></i></div>M1 <span class="lbl">Core</span></a></li>
-      <li><a href="#m15"><div class="seg"><i style="width:0"></i></div>M1.5 <span class="lbl">Clareza</span></a></li>
+      <li><a href="#m1"><div class="seg"><i style="width:100%;background:var(--done)"></i></div>M1 <span class="lbl">Core</span></a></li>
+      <li><a class="cur" href="#m15"><div class="seg"><i style="width:0"></i></div>M1.5 <span class="lbl">Clareza</span></a></li>
       <li><a href="#m2"><div class="seg"><i style="width:0"></i></div>M2 <span class="lbl">MVP</span></a></li>
       <li><a href="#m3"><div class="seg"><i style="width:0"></i></div>M3 <span class="lbl">Arte</span></a></li>
       <li><a href="#m4"><div class="seg"><i style="width:0"></i></div>M4 <span class="lbl">Elementos</span></a></li>
@@ -134,7 +134,8 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
   <section class="turn" aria-labelledby="turn-h">
     <h2 id="turn-h">Tua vez</h2>
     <ol>
-      <li><strong>Dar o OK pro merge do M1 na main</strong>: o CI sobe o build novo no itch.io (página rascunho).</li>
+      <li><strong>Abrir um chat novo (Opus) pro M1.5</strong>. Ele começa na branch <code>dev</code> e escreve o plano a partir do estudo do VS.</li>
+      <li><strong>Nomes e lore</strong> dos passivos novos, itens do mapa e objetos quebráveis (o M1.5 vai pedir).</li>
       <li><strong>Stress test no teu Chrome</strong>: abrir <code>http://localhost:8060/?stress</code>, esperar ~40 s e me passar a linha <code>STRESS_RESULT</code> do console.</li>
       <li><strong>Conferir no livro o ciclo dos Elementos</strong>: Morte → Sangue → Conhecimento → Energia → Morte.</li>
       <li><strong>Conferir que "Cinza Lenta", "Ampulheta" e "Hora Final" não são nomes de rituais oficiais.</strong></li>
@@ -192,8 +193,8 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
   </details>
 
   <!-- M1 -->
-  <details class="ms" id="m1" open>
-    <summary class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-wait">em andamento · 14/15 tasks</span></summary>
+  <details class="ms" id="m1">
+    <summary class="ms-head"><span class="ms-num">M1</span><h2 id="m1-h">Núcleo jogável</h2><span class="chip c-done">concluído · 15/15 tasks</span></summary>
     <div class="exit"><b>Saída</b>Uma run completa de 20 minutos, do início ao chefe, jogável no build web a 60 fps com 300 inimigos.</div>
     <p class="planline">Plano: <code>docs/superpowers/plans/2026-11-29-m1-playable-core.md</code> · Decidido: 640×360, sprites 16px, paleta Resurrect 64, formas no código, mapa infinito, ciclo canônico dos Elementos</p>
     <div class="sub">Tasks do plano</div>
@@ -254,9 +255,9 @@ details.ms:not([open]) > summary::after { transform: rotate(-45deg); }
         <div class="head"><h3>Flags de dev e stress test</h3><span class="chip c-done">feito</span></div>
         <ul class="steps"><li class="ok"><code>?stress</code>, <code>?speed=N</code>, <code>?fps</code></li><li class="ok">300 inimigos no build web: média 120 fps, mínima 120 (teto da tela) · <code>docs/milestones/m1-notes.md</code></li><li class="me">Rodar o stress no teu Chrome <span class="who">KOWA</span></li></ul>
         <div class="sha mono">b8d78cc · d0b4bd9</div></div></li>
-      <li class="task wait"><div class="rail"><span class="node">14</span></div><div class="body">
-        <div class="head"><h3>Critério de saída</h3><span class="chip c-wait">esperando o Kowa</span></div>
-        <ul class="steps"><li class="ok">Checklist de playtest (<code>docs/playtest-checklist.md</code>)</li><li class="ok">Revisão final do branch: 3 problemas de run longa corrigidos (limite de resíduo, SAN justa entre rituais, <code>?speed</code>) · 119 testes</li><li class="ok">Primeira run do Kowa: divertido, morreu aos 7 min; feedback virou o estudo do VS e o M1.5</li><li class="ok">Run completa por bot (imortal, 10×): chefe aos 18:00, vitória aos 23:41 · <code>docs/milestones/m1-notes.md</code></li><li class="me">Conferir o ciclo dos Elementos no livro <span class="who">KOWA</span></li><li>Merge dev → main com teu OK</li></ul>
+      <li class="task done"><div class="rail"><span class="node">14</span></div><div class="body">
+        <div class="head"><h3>Critério de saída</h3><span class="chip c-done">feito</span></div>
+        <ul class="steps"><li class="ok">Checklist de playtest (<code>docs/playtest-checklist.md</code>)</li><li class="ok">Revisão final do branch: 3 problemas de run longa corrigidos (limite de resíduo, SAN justa entre rituais, <code>?speed</code>) · 119 testes</li><li class="ok">Primeira run do Kowa: divertido, morreu aos 7 min; feedback virou o estudo do VS e o M1.5</li><li class="ok">Run completa por bot (imortal, 10×): chefe aos 18:00, vitória aos 23:41 · <code>docs/milestones/m1-notes.md</code></li><li>Conferir o ciclo dos Elementos no livro <span class="who">KOWA, segue aberto</span></li><li class="ok">Merge dev → main com teu OK</li></ul>
         <div class="sha mono">32f7fea · 9da8f96</div></div></li>
     </ol>
   </details>

@@ -5,7 +5,7 @@
 
 - **Date:** 2026-11-28
 - **Author:** Gabriel "Kowa" Kowaleski
-- **Status:** approved design; M0 done (2026-11-29)
+- **Status:** approved design; M0 done (2026-11-29); M1 done (2026-11-29)
 
 ## 1. Summary
 
@@ -164,15 +164,15 @@ Each milestone has an exit criterion. A milestone is done only when its criterio
 - **Exit:** a push to `main` runs CI green and updates the draft itch.io page with an empty playable scene.
 
 ### M1 — Playable core (vertical slice)
-- [ ] Player movement (keyboard + gamepad), camera, PV.
-- [ ] Sangue map (tile-based, infinite or large bounded arena).
-- [ ] 4 weapons/rituals (at least 2 rituals using SAN), data-driven.
-- [ ] SAN as mana: spend, regenerate, UI bar.
-- [ ] 5 original Sangue creatures + wave spawner + 1 boss.
-- [ ] XP drops, level up with 1-of-3 choice, 1 evolution.
-- [ ] Object pooling + stress test scene.
-- [ ] GUT tests for the logic listed in §5.7 that exists so far.
-- [ ] Decide pixel art resolution and palette → `docs/art-guide.md`.
+- [x] Player movement (keyboard + gamepad), camera, PV.
+- [x] Sangue map (tile-based, infinite or large bounded arena).
+- [x] 4 weapons/rituals (at least 2 rituals using SAN), data-driven.
+- [x] SAN as mana: spend, regenerate, UI bar.
+- [x] 5 original Sangue creatures + wave spawner + 1 boss.
+- [x] XP drops, level up with 1-of-3 choice, 1 evolution.
+- [x] Object pooling + stress test scene.
+- [x] GUT tests for the logic listed in §5.7 that exists so far.
+- [x] Decide pixel art resolution and palette → `docs/art-guide.md`.
 - **Exit:** a full 20-minute run is playable start to boss in the web build at 60 fps with 300 enemies.
 
 ### M1.5 — Clarity and items (added 2026-11-29 after the M1 playtest)
